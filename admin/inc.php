@@ -69,6 +69,9 @@ function admin_flash(): string
         'filerestored'    => ['文件已从备份恢复，恢复前的版本也已备份', 'ok'],
         'logs_cleared'    => ['审核记录已清空', 'ok'],
         'deleted_log'     => ['该条审核记录已删除', 'ok'],
+        'fb_deleted'      => ['这条反馈已删除', 'ok'],
+        'fb_closed'       => ['已标记为关闭', 'ok'],
+        'fb_reopened'     => ['已重新打开，可以继续回复', 'ok'],
     ];
     $m = (string) ($_GET['msg'] ?? '');
     if (!isset($map[$m])) {
@@ -86,6 +89,7 @@ function admin_header(string $active, string $title): void
         'comments'   => ['回应', 'comments.php'],
         'users'      => ['用户', 'users.php'],
         'moderation' => ['审核', 'moderation.php'],
+        'feedback'   => ['反馈', 'feedback.php'],
         'config'     => ['邮件 / AI', 'config.php'],
         'files'      => ['文件', 'files.php'],
         'settings'   => ['账号', 'settings.php'],
@@ -98,9 +102,9 @@ function admin_header(string $active, string $title): void
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($title) ?> | 译家人后台</title>
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=20261206b">
 <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
-<link rel="stylesheet" href="../assets/admin.css">
+<link rel="stylesheet" href="../assets/admin.css?v=20261206e">
 </head>
 <body class="admin-body">
 <header class="admin-top">

@@ -238,14 +238,22 @@
 
 /* 登录页 */
 .admin-login{
-  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:24px 16px;background:radial-gradient(800px 400px at 50% 0%,rgba(200,162,69,.07),transparent 65%),var(--bg);
 }
-.admin-login > div{width:100%;max-width:360px;}
+.admin-login > *{width:100%;max-width:360px;}
 .admin-login-mark{
-  width:40px;height:40px;border-radius:8px;background:var(--gold);color:#14120e;
+  width:40px;height:40px;max-width:40px;flex:0 0 40px;border-radius:8px;background:var(--gold);color:#14120e;
   display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:19px;margin-bottom:14px;
 }
+.admin-login h1{font-size:22px;line-height:1.3;margin:0;}
+.admin-login-form label{font-size:12px;color:var(--dim);margin-top:2px;}
+.admin-login-form input{
+  width:100%;box-sizing:border-box;background:#121213;border:1px solid var(--line);border-radius:6px;
+  color:var(--text);font-size:14px;padding:11px 12px;outline:none;transition:border-color .18s ease,background .18s ease;
+}
+.admin-login-form input:focus{border-color:var(--gold);background:#151513;}
+.admin-login-form .btn-solid{margin-top:6px;}
 .admin-login-sub{font-size:12px;color:var(--dim);margin:6px 0 18px;line-height:1.7;}
 .admin-login-form{display:flex;flex-direction:column;gap:10px;}
 .admin-login-foot{font-size:11px;color:#6f6a62;margin-top:14px;line-height:1.7;}
@@ -367,3 +375,16 @@
 .url{word-break:break-all;font-size:12px;color:var(--dim);}
 
 .admin-table .badge{white-space:nowrap;}
+
+/* 意见反馈：状态筛选条 */
+.admin-filter a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--dim);white-space:nowrap;}
+.admin-filter a:hover{color:var(--text);border-color:var(--line);}
+.admin-filter a.on{color:var(--gold-soft);border-color:rgba(200,162,69,.45);background:rgba(200,162,69,.08);}
+.fb-text{white-space:pre-wrap;word-break:break-word;}
+
+.admin-card-link{transition:border-color .2s;}
+.admin-card-link:hover{border-color:rgba(200,162,69,.45);}
+
+/* AI 互动设置分区 */
+.config-divider{height:1px;background:var(--line);margin:20px 0 16px;}
+.config-subtitle{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:8px;letter-spacing:.02em;}
