@@ -57,6 +57,13 @@
 - 根目录 .htaccess 会关闭目录列表、禁止直接访问 config.php；storage 和 uploads/avatars 也有保护。
   注意：.htaccess 只有 Apache 会读。KSWeb 正式站建议服务器选 Apache；选 Lighttpd 也能跑，但目录保护只靠 PHP 层，storage 不要放重要东西。
 
+【域名与 HTTPS（域名在 DNSPod，不用 Cloudflare）】
+1. DNSPod 控制台 → 你的域名 → 添加记录：主机记录 zy，类型 A，记录值填服务器公网 IP。
+2. 等几分钟，ping zy.你的域名 确认解析到这台服务器。
+3. 证书在服务器面板申请：宝塔 → 网站 → 设置 → SSL → Let's Encrypt，申请完勾选“强制 HTTPS”。
+4. 打不开或 502，按顺序查：解析对不对、80/443 有没有放行、Nginx/Apache 与 PHP-FPM 在不在跑、站点根目录是不是这套源码（要能看到 index.php）。
+5. 换域名后，后台「邮件 / AI 设置」里的站点地址也要改成新域名。
+
 【从旧版升级】
 如果你之前已经装过 MySQL 版，不要重新安装：
 1. 先备份数据库。
