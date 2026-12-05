@@ -283,7 +283,7 @@
       "key": "bts",
       "label": "幕后 · 路演",
       "en": "Behind",
-      "desc": "路演、片场与观众之间的那些瞬间（含《三大队》《追凶者也》西安站）。",
+      "desc": "2026 年 10 月《神探之痕迹》全国路演：西安、深圳、重庆、天津站的观众大合影与台上瞬间。",
       "zip": "bts.zip",
       "items": [
         {
@@ -325,38 +325,47 @@
         {
           "file": "bts/b05.jpg",
           "thumb": "bts/thumbs/b05.jpg",
-          "title": "路演 · 西安站",
-          "meta": "《三大队》2023",
-          "w": 2643,
-          "h": 3966,
+          "title": "西安站 · 观众大合影",
+          "meta": "《神探之痕迹》2026.10.05 · UME西安小寨店",
+          "w": 3200,
+          "h": 2133,
           "preview": "bts/preview/b05.jpg"
         },
         {
           "file": "bts/b06.jpg",
           "thumb": "bts/thumbs/b06.jpg",
-          "title": "西安站 · 台上",
-          "meta": "《三大队》2023",
-          "w": 2643,
-          "h": 3966,
+          "title": "天津站 · 观众大合影",
+          "meta": "《神探之痕迹》2026.10.12",
+          "w": 5431,
+          "h": 3621,
           "preview": "bts/preview/b06.jpg"
         },
         {
           "file": "bts/b07.jpg",
           "thumb": "bts/thumbs/b07.jpg",
-          "title": "西安站 · 侧光",
-          "meta": "《三大队》2023",
-          "w": 2643,
-          "h": 3966,
+          "title": "重庆站 · 观众大合影",
+          "meta": "《神探之痕迹》2026.10.11",
+          "w": 5806,
+          "h": 3869,
           "preview": "bts/preview/b07.jpg"
         },
         {
           "file": "bts/b08.jpg",
           "thumb": "bts/thumbs/b08.jpg",
-          "title": "西安站 · 现场交流",
-          "meta": "《追凶者也》2016",
-          "w": 500,
-          "h": 750,
+          "title": "深圳站 · 观众大合影",
+          "meta": "《神探之痕迹》2026.10.03",
+          "w": 6960,
+          "h": 4640,
           "preview": "bts/preview/b08.jpg"
+        },
+        {
+          "file": "bts/b09.jpg",
+          "thumb": "bts/thumbs/b09.jpg",
+          "title": "西安站 · 台上分享",
+          "meta": "《神探之痕迹》2026.10.05",
+          "w": 2133,
+          "h": 3200,
+          "preview": "bts/preview/b09.jpg"
         }
       ]
     }
