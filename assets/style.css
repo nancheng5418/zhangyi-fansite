@@ -484,3 +484,32 @@ footer{border-top:1px solid var(--line-soft);padding:clamp(22px,4vw,36px) 0;}
 .reply .reply-at{font-style:normal;margin-left:6px;font-size:10.5px;color:#6f6a63;}
 .reply.is-ai{background:linear-gradient(90deg,rgba(200,162,69,.05),transparent 72%);border-radius:4px;padding:2px 4px 2px 0;}
 .reply.is-ai b{color:var(--gold-soft);}
+
+/* ---------- 首页：档案速览 / 代表作 / 荣誉 / 社区此刻 ---------- */
+.home-sec{padding-top:clamp(26px,4.5vw,54px);}
+.home-sec.last{padding-bottom:clamp(40px,7vw,80px);}
+.home-sec .sec-head{margin-bottom:clamp(14px,2vw,20px);}
+.home-more{margin-left:auto;font-size:11.5px;color:var(--dim);white-space:nowrap;}
+.home-more:hover{color:var(--gold-soft);}
+.home-facts{grid-template-columns:repeat(3,1fr);margin-top:0;}
+.home-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.home-post{
+  display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px 16px;transition:border-color .2s ease,transform .2s ease;
+}
+.home-post:hover{border-color:rgba(200,162,69,.4);transform:translateY(-2px);}
+.home-post-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--dim);}
+.home-post-name{color:var(--gold-soft);font-size:11.5px;}
+.home-post-time{margin-left:auto;}
+.home-post-text{margin:0;font-size:13px;line-height:1.85;color:var(--text);}
+.home-post-likes{font-size:11px;color:var(--dim);}
+.home-empty{font-size:12.5px;color:var(--dim);margin:0;}
+
+@media(max-width:900px){
+  .home-facts{grid-template-columns:repeat(2,1fr);}
+  .home-posts{grid-template-columns:1fr;}
+}
+@media(max-width:560px){
+  .home-facts{grid-template-columns:1fr;}
+  .home-more{margin-left:0;}
+}
