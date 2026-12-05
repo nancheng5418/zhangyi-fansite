@@ -164,6 +164,26 @@
 /* 网站文件 */
 .file-manager{display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px;align-items:start;}
 .file-sidebar{position:sticky;top:70px;margin-bottom:0;}
+.file-new{margin-bottom:10px;border:1px solid var(--line);border-radius:7px;background:#0e0e0f;}
+.file-new summary{
+  cursor:pointer;list-style:none;font-size:12px;color:var(--gold-soft);padding:7px 10px;
+  border-radius:7px;user-select:none;
+}
+.file-new summary::-webkit-details-marker{display:none;}
+.file-new summary:hover{background:rgba(200,162,69,.08);}
+.file-new form{display:flex;flex-direction:column;gap:7px;padding:0 10px 10px;}
+.file-new-name,.file-new-body{
+  width:100%;box-sizing:border-box;background:#121213;border:1px solid var(--line);border-radius:6px;
+  color:var(--text);font-size:12px;padding:7px 9px;outline:none;
+}
+.file-new-body{font-family:ui-monospace,Menlo,Consolas,monospace;resize:vertical;line-height:1.6;}
+.file-new-name:focus,.file-new-body:focus{border-color:var(--gold);}
+.file-new .btn-solid{width:100%;}
+.file-new .file-note{margin:0;}
+.editor-actions{display:flex;align-items:center;gap:8px;flex:none;}
+.editor-actions form{margin:0;}
+.editor-actions .btn-mini.danger{color:#d99f97;border-color:rgba(180,100,92,.45);}
+.editor-actions .btn-mini.danger:hover{color:#f0b9b1;border-color:rgba(200,110,100,.8);background:rgba(180,100,92,.1);}
 .file-search{
   width:100%;background:#0d0d0e;border:1px solid var(--line);border-radius:6px;color:var(--text);
   font-size:12.5px;padding:7px 10px;outline:none;margin-bottom:10px;

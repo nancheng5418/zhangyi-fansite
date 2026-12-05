@@ -67,6 +67,8 @@ function admin_flash(): string
         'config'          => ['邮件 / AI 设置已保存', 'ok'],
         'filesaved'       => ['文件已保存，旧版本已自动备份', 'ok'],
         'filerestored'    => ['文件已从备份恢复，恢复前的版本也已备份', 'ok'],
+        'filecreated'     => ['文件已创建，可以直接编辑', 'ok'],
+        'filedeleted'     => ['文件已删除，删除前的版本已备份', 'ok'],
         'logs_cleared'    => ['审核记录已清空', 'ok'],
         'deleted_log'     => ['该条审核记录已删除', 'ok'],
         'fb_deleted'      => ['这条反馈已删除', 'ok'],
@@ -104,7 +106,7 @@ function admin_header(string $active, string $title): void
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 <link rel="stylesheet" href="../assets/style.css?v=20261206b">
 <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
-<link rel="stylesheet" href="../assets/admin.css?v=20261206e">
+<link rel="stylesheet" href="../assets/admin.css?v=20261206f">
 </head>
 <body class="admin-body">
 <header class="admin-top">

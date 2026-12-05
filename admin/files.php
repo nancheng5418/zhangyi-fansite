@@ -191,6 +191,32 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
     if (!csrf_ok($_POST['csrf'] ?? null)) {
         $error = '页面已过期，请刷新后重试。';
+    } elseif ($action === 'create') {
+        $newRaw   = (string) ($_POST['newfile'] ?? '');
+        $newRel   = admin_file_normalize($newRaw);
+        $template = (string) ($_POST['template'] ?? '');
+        $rootReal = realpath($root);
+
+        if ($newRel === '' || !admin_file_allowed($newRel)) {
+            $error = '文件名不合法。只支持 php / css / js / html / txt / md / json / svg，不能包含中文符号，也不能放到 storage 或 uploads 里。';
+        } elseif (file_exists($root . '/' . $newRel)) {
+            $error = '同名文件已经存在，直接打开它编辑，或换个名字。';
+        } elseif (strlen($template) > 524288) {
+            $error = '初始内容最多 512KB。';
+        } else {
+            $dir     = dirname($root . '/' . $newRel);
+            $dirReal = realpath($dir);
+            if ($dirReal === false || !is_dir($dirReal) || !is_writable($dirReal)) {
+                $error = '目标目录不存在或不可写，请检查路径与权限。';
+            } elseif ($rootReal === false || strpos($dirReal . DIRECTORY_SEPARATOR, $rootReal . DIRECTORY_SEPARATOR) !== 0) {
+                $error = '目标路径超出了网站目录。';
+            } elseif (@file_put_contents($dirReal . '/' . basename($newRel), $template, LOCK_EX) === false) {
+                $error = '创建失败，请检查目录权限（目录一般 755，文件 644）。';
+            } else {
+                @chmod($dirReal . '/' . basename($newRel), 0644);
+                admin_redirect('files.php?file=' . urlencode($newRel), 'filecreated');
+            }
+        }
     } elseif (!admin_file_allowed($file)) {
         $error = '这个文件不在可编辑范围内，或路径不合法。';
     } else {
@@ -232,6 +258,19 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                     $error = '恢复失败，当前文件没有被改动。';
                 } else {
                     admin_redirect('files.php?file=' . urlencode($file), 'filerestored');
+                }
+            }
+        } elseif ($action === 'delete') {
+            if (!is_writable(dirname($abs))) {
+                $error = '这个文件所在的目录不可写，删不掉，请检查权限。';
+            } else {
+                $backup = admin_file_backup($abs, $file, $backupDir);
+                if ($backup === '') {
+                    $error = '自动备份失败，为了安全没有删除。请检查 storage/backups 目录权限。';
+                } elseif (!@unlink($abs)) {
+                    $error = '删除失败，请检查文件权限。';
+                } else {
+                    admin_redirect('files.php', 'filedeleted');
                 }
             }
         } else {
@@ -288,6 +327,7 @@ admin_header('files', '网站文件');
     <div>
         <h1>网站文件</h1>
         <p>直接查看和修改前台页面、后台页面、样式与脚本。保存前会自动备份，改错可以恢复。</p>
+        <p class="file-scope">作用域：仅限本站目录 <code><?= e($root) ?></code> 以下，服务器上的其他站点与系统文件既读不到也改不了。</p>
     </div>
 </div>
 
@@ -298,6 +338,18 @@ admin_header('files', '网站文件');
 <div class="file-manager">
     <aside class="admin-block file-sidebar">
         <div class="block-head"><h2>可编辑文件</h2><span class="block-more"><?= count($files) ?> 个</span></div>
+        <details class="file-new">
+            <summary>＋ 新建文件</summary>
+            <form method="post" action="files.php">
+                <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+                <input type="hidden" name="action" value="create">
+                <input class="file-new-name" name="newfile" type="text" required
+                       placeholder="例如 about.php 或 assets/extra.css" autocomplete="off">
+                <textarea class="file-new-body" name="template" rows="3" placeholder="初始内容，可留空"></textarea>
+                <button class="btn-solid btn-sm" type="submit">创建文件</button>
+                <p class="file-note">目录必须已存在；storage、uploads 和核心配置文件不允许新建。</p>
+            </form>
+        </details>
         <input id="fileSearch" class="file-search" type="search" placeholder="搜索文件名或路径" autocomplete="off">
         <div class="file-tree" id="fileTree">
             <?php foreach ($groups as $dir => $items): ?>
@@ -330,6 +382,15 @@ admin_header('files', '网站文件');
                 <div>
                     <h2><?= e(basename($fileInfo['rel'])) ?></h2>
                     <p class="editor-path"><?= e($fileInfo['rel']) ?></p>
+                </div>
+                <div class="editor-actions">
+                    <form method="post" action="files.php"
+                          onsubmit="return confirm('确定删除这个文件？删除前会自动备份到 storage/backups。');">
+                        <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="file" value="<?= e($fileInfo['rel']) ?>">
+                        <button class="btn-mini danger" type="submit">删除文件</button>
+                    </form>
                 </div>
                 <div class="editor-badges">
                     <span><?= e(strtoupper($fileInfo['ext'])) ?></span>

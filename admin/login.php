@@ -62,7 +62,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 <title>管理员登录 | 译家人</title>
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/admin.css?v=20261206e">
+<link rel="stylesheet" href="../assets/admin.css?v=20261206f">
 </head>
 <body class="admin-body">
 <div class="admin-login">
@@ -81,9 +81,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         <button type="submit" class="btn-solid btn-block">登录后台</button>
     </form>
 
-    <p class="admin-login-foot">
-        还没有管理员？先访问站点根目录的 <a href="../install.php">install.php</a> 完成安装。
-    </p>
 </div>
 </body>
 </html>
