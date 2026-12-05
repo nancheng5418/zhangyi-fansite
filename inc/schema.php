@@ -14,6 +14,7 @@ function schema_statements(): array
             avatar VARCHAR(255) NOT NULL DEFAULT '',
             password_hash VARCHAR(255) NOT NULL,
             status TINYINT NOT NULL DEFAULT 1 COMMENT '1正常 0封禁',
+            banned_until DATETIME NULL DEFAULT NULL COMMENT '封禁到期时间，NULL 表示永久',
             created_at DATETIME NOT NULL,
             last_login DATETIME NULL,
             PRIMARY KEY (id),
@@ -53,9 +54,14 @@ function schema_statements(): array
             author_name VARCHAR(32) NOT NULL,
             content VARCHAR(300) NOT NULL,
             created_at DATETIME NOT NULL,
+            likes INT UNSIGNED NOT NULL DEFAULT 0,
+            is_ai TINYINT NOT NULL DEFAULT 0,
+            reply_to INT UNSIGNED NOT NULL DEFAULT 0,
+            reply_to_name VARCHAR(32) NOT NULL DEFAULT '',
             PRIMARY KEY (id),
             KEY idx_post (post_id),
-            KEY idx_user (user_id)
+            KEY idx_user (user_id),
+            KEY idx_ai (is_ai)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
 
         "CREATE TABLE IF NOT EXISTS poll_votes (
@@ -74,6 +80,24 @@ function schema_statements(): array
             last_login DATETIME NULL,
             PRIMARY KEY (id),
             UNIQUE KEY uniq_admin_username (username)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+
+        "CREATE TABLE IF NOT EXISTS feedback (
+            id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+            user_id INT UNSIGNED NOT NULL DEFAULT 0,
+            name VARCHAR(32) NOT NULL DEFAULT '',
+            email VARCHAR(120) NOT NULL,
+            content TEXT NOT NULL,
+            page VARCHAR(120) NOT NULL DEFAULT '',
+            ip VARCHAR(45) NOT NULL DEFAULT '',
+            status TINYINT NOT NULL DEFAULT 0 COMMENT '0未回复 1已回复 2已关闭',
+            reply TEXT NULL,
+            replied_at DATETIME NULL,
+            replied_by VARCHAR(32) NOT NULL DEFAULT '',
+            created_at DATETIME NOT NULL,
+            PRIMARY KEY (id),
+            KEY idx_status (status),
+            KEY idx_created (created_at)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
 
         "CREATE TABLE IF NOT EXISTS settings (
@@ -131,6 +155,10 @@ function seed_default_settings(PDO $pdo): void
         'ai_endpoint'     => 'https://api.deepseek.com/chat/completions',
         'ai_model'        => 'deepseek-chat',
         'ai_key'          => '',
+        'ai_engage'       => '1',
+        'ai_bot_name'     => 'AI 影迷',
+        'ai_daily_limit'  => '30',
+        'ai_min_len'      => '6',
         'auth_secret'     => bin2hex(random_bytes(32)),
     ];
     $stmt = $pdo->prepare('INSERT IGNORE INTO settings (skey, svalue) VALUES (?, ?)');
@@ -163,6 +191,35 @@ function upgrade_schema(PDO $pdo): array
         }
     } catch (Throwable $e) {
         $messages[] = 'avatar 字段处理失败：' . $e->getMessage();
+    }
+
+    // 评论：点赞数、AI 标记、@来源
+    $commentCols = [
+        'likes'         => "ALTER TABLE comments ADD COLUMN likes INT UNSIGNED NOT NULL DEFAULT 0 AFTER created_at",
+        'is_ai'         => "ALTER TABLE comments ADD COLUMN is_ai TINYINT NOT NULL DEFAULT 0 AFTER likes",
+        'reply_to'      => "ALTER TABLE comments ADD COLUMN reply_to INT UNSIGNED NOT NULL DEFAULT 0 AFTER is_ai",
+        'reply_to_name' => "ALTER TABLE comments ADD COLUMN reply_to_name VARCHAR(32) NOT NULL DEFAULT '' AFTER reply_to",
+    ];
+    foreach ($commentCols as $col => $sql) {
+        try {
+            $has = $pdo->query("SHOW COLUMNS FROM comments LIKE '" . $col . "'")->fetchAll();
+            if (!$has) {
+                $pdo->exec($sql);
+                $messages[] = '已为 comments 表补充 ' . $col . ' 字段。';
+            }
+        } catch (Throwable $e) {
+            $messages[] = 'comments.' . $col . ' 处理失败：' . $e->getMessage();
+        }
+    }
+
+    try {
+        $has = $pdo->query("SHOW COLUMNS FROM users LIKE 'banned_until'")->fetchAll();
+        if (!$has) {
+            $pdo->exec("ALTER TABLE users ADD COLUMN banned_until DATETIME NULL DEFAULT NULL COMMENT '封禁到期时间，NULL 表示永久' AFTER status");
+            $messages[] = '已为 users 表补充 banned_until（封禁到期时间）字段。';
+        }
+    } catch (Throwable $e) {
+        $messages[] = 'banned_until 字段处理失败：' . $e->getMessage();
     }
 
     try {
@@ -235,5 +292,25 @@ function seed_demo_data(PDO $pdo): void
     } catch (Throwable $e) {
         $pdo->rollBack();
         throw $e;
+    }
+}
+
+
+/**
+ * 兼容旧库：确保 users.banned_until 存在。
+ * 每次请求都查一次 SHOW COLUMNS 太浪费，所以由 bootstrap 用标记文件控制只跑一次。
+ */
+function zy_ensure_user_ban_column(PDO $pdo): bool
+{
+    try {
+        $has = $pdo->query("SHOW COLUMNS FROM users LIKE 'banned_until'")->fetchAll();
+        if ($has) {
+            return true;
+        }
+        $pdo->exec("ALTER TABLE users ADD COLUMN banned_until DATETIME NULL DEFAULT NULL COMMENT '封禁到期时间，NULL 表示永久' AFTER status");
+        return true;
+    } catch (Throwable $e) {
+        error_log('[zhangyi] banned_until 字段创建失败：' . $e->getMessage());
+        return false;
     }
 }

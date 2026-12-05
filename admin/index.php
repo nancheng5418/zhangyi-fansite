@@ -9,6 +9,7 @@ $stats = [
     'comments' => (int) $db->query('SELECT COUNT(*) FROM comments')->fetchColumn(),
     'likes'    => (int) $db->query('SELECT COUNT(*) FROM post_likes')->fetchColumn(),
     'today'    => (int) $db->query("SELECT COUNT(*) FROM posts WHERE created_at >= '" . date('Y-m-d') . " 00:00:00'")->fetchColumn(),
+    'feedback' => (int) $db->query('SELECT COUNT(*) FROM feedback WHERE status = 0')->fetchColumn(),
 ];
 $banned = (int) $db->query('SELECT COUNT(*) FROM users WHERE status = 0')->fetchColumn();
 $moderationToday = (int) $db->query("SELECT COUNT(*) FROM moderation_logs WHERE created_at >= '" . date('Y-m-d') . " 00:00:00'")->fetchColumn();
@@ -58,6 +59,7 @@ admin_header('index', '仪表盘');
     <div class="admin-card"><span class="card-num"><?= $stats['comments'] ?></span><span class="card-label">回应</span></div>
     <div class="admin-card"><span class="card-num"><?= $stats['likes'] ?></span><span class="card-label">点赞</span></div>
     <div class="admin-card"><span class="card-num"><?= $stats['today'] ?></span><span class="card-label">今日新帖</span></div>
+    <a class="admin-card admin-card-link" href="feedback.php?status=wait"><span class="card-num"><?= $stats['feedback'] ?></span><span class="card-label">待回复反馈 →</span></a>
     <div class="admin-card"><span class="card-num"><?= $stats['hidden'] ?></span><span class="card-label">已隐藏帖子</span></div>
 </div>
 

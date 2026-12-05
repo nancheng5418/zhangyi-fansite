@@ -43,6 +43,49 @@ function require_admin(): array
     return $admin;
 }
 
+
+/**
+ * 从表单解析封禁到期时间：优先用 until（datetime-local），否则按 days 天数；都为 0 表示永久。
+ * 返回 [until|null, error|null]
+ */
+function admin_ban_until_from_request(?string $untilRaw, $daysRaw): array
+{
+    $untilRaw = trim((string) $untilRaw);
+    if ($untilRaw !== '') {
+        $ts = strtotime(str_replace('T', ' ', $untilRaw));
+        if ($ts === false) {
+            return [null, '解封时间格式不正确，请重新选择。'];
+        }
+        if ($ts <= time()) {
+            return [null, '解封时间必须晚于现在。'];
+        }
+        return [date('Y-m-d H:i:s', $ts), null];
+    }
+    $days = (int) $daysRaw;
+    if ($days < 0) {
+        return [null, '选择了自定义封禁，请填写具体的解封时间。'];
+    }
+    if ($days > 3650) {
+        return [null, '封禁天数太大，请用自定义时间或选择永久。'];
+    }
+    if ($days <= 0) {
+        return [null, null];
+    }
+    return [date('Y-m-d H:i:s', time() + $days * 86400), null];
+}
+
+/** 执行封禁；$until 为 null 表示永久 */
+function admin_apply_ban(PDO $db, int $uid, ?string $until): void
+{
+    $db->prepare('UPDATE users SET status = 0, banned_until = ? WHERE id = ?')->execute([$until, $uid]);
+}
+
+/** 解除封禁 */
+function admin_apply_unban(PDO $db, int $uid): void
+{
+    $db->prepare('UPDATE users SET status = 1, banned_until = NULL WHERE id = ?')->execute([$uid]);
+}
+
 function admin_redirect(string $file, string $msg = ''): void
 {
     $file = rtrim($file, '?&');
@@ -60,7 +103,8 @@ function admin_flash(): string
         'hidden'          => ['帖子已隐藏，前台不再展示', 'ok'],
         'shown'           => ['帖子已恢复展示', 'ok'],
         'comment_deleted' => ['回应已删除', 'ok'],
-        'banned'          => ['用户已停用，无法登录和发帖', 'ok'],
+        'banned'          => ['用户已封禁', 'ok'],
+        'banbad'          => ['解封时间填写有误，请重新选择', 'bad'],
         'unbanned'        => ['用户已恢复正常', 'ok'],
         'login'           => ['欢迎回来', 'ok'],
         'password'        => ['密码已更新，下次用新密码登录', 'ok'],
@@ -106,7 +150,7 @@ function admin_header(string $active, string $title): void
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 <link rel="stylesheet" href="../assets/style.css?v=20261206b">
 <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
-<link rel="stylesheet" href="../assets/admin.css?v=20261206g">
+<link rel="stylesheet" href="../assets/admin.css?v=20261206h">
 </head>
 <body class="admin-body">
 <header class="admin-top">

@@ -36,7 +36,7 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $input  = request_input();
 $action = (string) ($_GET['action'] ?? ($input['action'] ?? ''));
 
-$writeActions = ['send_code', 'verify_code', 'register', 'login', 'logout', 'create_post', 'like', 'comment', 'delete_post', 'delete_comment', 'update_profile', 'check_text', 'vote'];
+$writeActions = ['send_code', 'verify_code', 'register', 'login', 'logout', 'create_post', 'like', 'comment', 'delete_post', 'delete_comment', 'update_profile', 'check_text', 'vote', 'feedback_submit'];
 
 try {
     if ($action === '') {
@@ -86,6 +86,7 @@ try {
         'update_profile' => [10, 3600, 3600],
         'check_text'     => [120, 60, 60],
         'vote'           => [30, 60, 60],
+        'feedback_submit'=> [5, 600, 600],
     ];
     if (isset($rateLimits[$action])) {
         [$max, $window, $block] = $rateLimits[$action];
@@ -173,9 +174,10 @@ try {
 
             $row = find_user_by_email($email);
             if ($row) {
-                if ((int) $row['status'] === 0) {
+                $row = maybe_lift_ban($row);
+                if (user_is_banned($row)) {
                     unset($_SESSION['verified_email'], $_SESSION['verified_at']);
-                    err('这个账号已被停用，请联系站长', 403);
+                    err(user_ban_notice($row), 403);
                 }
                 login_as($row);
                 json_out(ok([
@@ -265,7 +267,7 @@ try {
                 err('请输入昵称和密码');
             }
 
-            $stmt = $db->prepare('SELECT id, username, avatar, password_hash, status FROM users WHERE username = ?');
+            $stmt = $db->prepare('SELECT id, username, avatar, password_hash, status, banned_until FROM users WHERE username = ?');
             $stmt->execute([$username]);
             $row = $stmt->fetch();
 
@@ -276,8 +278,9 @@ try {
                 err('昵称或密码不正确', 401);
             }
 
-            if ((int) $row['status'] === 0) {
-                err('这个账号已被停用，请联系站长', 403);
+            $row = maybe_lift_ban($row);
+            if (user_is_banned($row)) {
+                err(user_ban_notice($row), 403);
             }
 
             login_as($row);
@@ -315,6 +318,10 @@ try {
                 'posts'    => $posts,
                 'likes'    => $likes,
                 'comments' => $comments,
+                'banned'   => user_is_banned($u),
+                'status'   => (int) $u['status'],
+                'banned_until' => ($u['banned_until'] ?? null) ? date('Y-m-d H:i', (int) strtotime((string) $u['banned_until'])) : null,
+                'ban_text' => user_is_banned($u) ? user_ban_text($u) : '',
             ]]));
 
         /* ---------------- 帖子 ---------------- */
@@ -356,16 +363,19 @@ try {
             $comments = [];
             if ($ids) {
                 $ph = implode(',', array_fill(0, count($ids), '?'));
-                $cs = $db->prepare("SELECT c.post_id, c.author_name, c.content, c.created_at, COALESCE(u.avatar, '') AS avatar
+                $cs = $db->prepare("SELECT c.post_id, c.author_name, c.content, c.created_at, c.likes, c.is_ai, c.reply_to_name, COALESCE(u.avatar, '') AS avatar
                                     FROM comments c LEFT JOIN users u ON u.id = c.user_id
                                     WHERE c.post_id IN ($ph) ORDER BY c.created_at ASC");
                 $cs->execute($ids);
                 foreach ($cs->fetchAll() as $c) {
                     $comments[(int) $c['post_id']][] = [
-                        'name'   => $c['author_name'],
-                        'text'   => $c['content'],
-                        'avatar' => avatar_url($c['avatar']),
-                        'ago'    => time_ago($c['created_at']),
+                        'name'         => $c['author_name'],
+                        'text'         => $c['content'],
+                        'avatar'       => avatar_url($c['avatar']),
+                        'ago'          => time_ago($c['created_at']),
+                        'likes'        => (int) $c['likes'],
+                        'is_ai'        => (int) $c['is_ai'] === 1,
+                        'reply_to_name'=> (string) $c['reply_to_name'],
                     ];
                 }
             }
@@ -491,13 +501,35 @@ try {
 
             $db->prepare('INSERT INTO comments (post_id, user_id, author_name, content, created_at) VALUES (?, ?, ?, ?, ?)')
                ->execute([$pid, (int) $u['id'], $u['username'], $content, date('Y-m-d H:i:s')]);
+            $newCommentId = (int) $db->lastInsertId();
 
-            json_out(ok(['comment' => [
-                'name'   => $u['username'],
-                'avatar' => avatar_url($u['avatar'] ?? ''),
-                'text'   => $content,
-                'ago'    => '刚刚',
-            ]]));
+            // 正能量评论：AI 点赞 + 回复（失败不影响用户提交结果）
+            $engage = ['liked' => false, 'replied' => false, 'reason' => '未触发'];
+            try {
+                $postRow = $db->prepare('SELECT content FROM posts WHERE id = ?');
+                $postRow->execute([$pid]);
+                $postText = (string) $postRow->fetchColumn();
+                $engage = engage_comment($newCommentId, $pid, (string) $u['username'], $content, $postText);
+            } catch (Throwable $e) {
+                error_log('[zhangyi] engage_comment 失败：' . $e->getMessage());
+            }
+
+            json_out(ok([
+                'comment' => [
+                    'name'          => $u['username'],
+                    'avatar'        => avatar_url($u['avatar'] ?? ''),
+                    'text'          => $content,
+                    'ago'           => '刚刚',
+                    'likes'         => 0,
+                    'is_ai'         => false,
+                    'reply_to_name' => '',
+                ],
+                'ai' => [
+                    'liked'   => (bool) $engage['liked'],
+                    'replied' => (bool) $engage['replied'],
+                    'reason'  => $engage['reason'],
+                ],
+            ]));
 
         case 'delete_post':
             $u = require_user();
@@ -664,7 +696,8 @@ try {
             $total = (int) $total->fetchColumn();
             $off = ($page - 1) * $per;
             $stmt = $db->prepare("SELECT c.id, COALESCE(u.username, c.author_name) AS username,
-                                         COALESCE(u.avatar, '') AS avatar, c.content, c.created_at
+                                         COALESCE(u.avatar, '') AS avatar, c.content, c.created_at,
+                                         c.likes, c.is_ai, c.reply_to_name
                                   FROM comments c LEFT JOIN users u ON u.id = c.user_id
                                   WHERE c.post_id = ?
                                   ORDER BY c.created_at ASC, c.id ASC
@@ -673,11 +706,14 @@ try {
             $out = [];
             foreach ($stmt->fetchAll() as $c) {
                 $out[] = [
-                    'id'     => (int) $c['id'],
-                    'name'   => $c['username'],
-                    'avatar' => avatar_url($c['avatar']),
-                    'text'   => $c['content'],
-                    'ago'    => time_ago($c['created_at']),
+                    'id'            => (int) $c['id'],
+                    'name'          => $c['username'],
+                    'avatar'        => avatar_url($c['avatar']),
+                    'text'          => $c['content'],
+                    'ago'           => time_ago($c['created_at']),
+                    'likes'         => (int) $c['likes'],
+                    'is_ai'         => (int) $c['is_ai'] === 1,
+                    'reply_to_name' => (string) $c['reply_to_name'],
                 ];
             }
             json_out(ok(['comments' => $out, 'total' => $total, 'page' => $page, 'per' => $per]));
@@ -718,17 +754,31 @@ try {
             $id   = (int) ($_GET['id'] ?? 0);
             $name = trim(str_param($_GET, 'name', 32));
             if ($id > 0) {
-                $stmt = $db->prepare('SELECT id, username, avatar, status, created_at FROM users WHERE id = ?');
+                $stmt = $db->prepare('SELECT id, username, avatar, status, banned_until, created_at FROM users WHERE id = ?');
                 $stmt->execute([$id]);
             } elseif ($name !== '') {
-                $stmt = $db->prepare('SELECT id, username, avatar, status, created_at FROM users WHERE username = ?');
+                $stmt = $db->prepare('SELECT id, username, avatar, status, banned_until, created_at FROM users WHERE username = ?');
                 $stmt->execute([$name]);
             } else {
                 err('请提供 id 或 name');
             }
             $u = $stmt->fetch();
-            if (!$u || (int) $u['status'] === 0) {
-                err('用户不存在或已停用', 404);
+            if (!$u) {
+                err('用户不存在', 404);
+            }
+            if (user_is_banned($u)) {
+                json_out(ok(['user' => [
+                    'id'       => (int) $u['id'],
+                    'name'     => $u['username'],
+                    'avatar'   => avatar_url($u['avatar']),
+                    'joined'   => substr((string) $u['created_at'], 0, 10),
+                    'banned'   => true,
+                    'ban_text' => user_ban_text($u),
+                    'posts'    => 0,
+                    'comments' => 0,
+                    'likes'    => 0,
+                    'recent'   => [],
+                ]]));
             }
             $uid = (int) $u['id'];
             $count = static function (string $sql, int $uid) use ($db): int {
@@ -889,6 +939,41 @@ try {
                 'allow'    => (bool) $review['allow'],
                 'category' => $review['category'],
                 'reason'   => $review['allow'] ? '可以通过' : $review['reason'],
+            ]));
+
+        /* ---------------- 意见反馈：前台提交，后台回信 ---------------- */
+        case 'feedback_submit':
+            $fbEmail   = normalize_email(str_param($input, 'email', 120));
+            $fbContent = str_param($input, 'content', 1000);
+            $fbName    = str_param($input, 'name', 20);
+            $fbPage    = str_param($input, 'page', 120);
+
+            if (!zy_valid_email($fbEmail)) {
+                err('请填写一个能收到回信的邮箱');
+            }
+            if (mb_strlen($fbContent, 'UTF-8') < 5) {
+                err('反馈内容至少写 5 个字，方便我们判断问题');
+            }
+            if (mb_strlen($fbContent, 'UTF-8') > 1000) {
+                err('反馈内容最多 1000 字');
+            }
+            $fbUid = (int) ($_SESSION['uid'] ?? 0);
+            $stmt = $db->prepare('INSERT INTO feedback (user_id, name, email, content, page, ip, status, created_at)
+                                  VALUES (?, ?, ?, ?, ?, ?, 0, ?)');
+            $stmt->execute([
+                $fbUid,
+                $fbName !== '' ? $fbName : '匿名影迷',
+                $fbEmail,
+                $fbContent,
+                $fbPage,
+                $ip,
+                date('Y-m-d H:i:s'),
+            ]);
+            $fbId = (int) $db->lastInsertId();
+            security_log('feedback_new', 'id=' . $fbId . ' email=' . $fbEmail);
+            json_out(ok([
+                'id'      => $fbId,
+                'message' => '反馈已收到，站长看到后会回信到 ' . $fbEmail,
             ]));
 
         default:

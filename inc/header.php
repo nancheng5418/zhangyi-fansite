@@ -17,7 +17,7 @@ if ($meAvatar !== '' && !is_file(__DIR__ . '/../' . $meAvatar)) {
 <title><?= e($TITLE) ?></title>
 <meta name="description" content="演员张译的非官方影迷整理页面：演员档案、作品年表、荣誉与译家人社区。">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261206d">
+<link rel="stylesheet" href="assets/style.css?v=20261206f">
 <link rel="stylesheet" href="assets/motion.css?v=20261206e">
 <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('js-fallback')},2500);</script>
@@ -60,5 +60,12 @@ if ($meAvatar !== '' && !is_file(__DIR__ . '/../' . $meAvatar)) {
     </div>
 </div>
 </header>
+
+<?php if ($u && user_is_banned($u)): ?>
+<div class="ban-banner wrap" role="status">
+    <strong>账号已被封禁</strong>
+    <span><?= e(user_ban_text($u)) ?>，期间不能发帖、回应和点赞，已发布的内容不受影响。</span>
+</div>
+<?php endif; ?>
 
 <main>

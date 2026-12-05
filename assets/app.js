@@ -79,9 +79,14 @@
       }
       feed.innerHTML = state.posts.map(function (p) {
         var comments = (p.comments || []).map(function (c) {
-          return '<div class="reply">' +
+          return '<div class="reply' + (c.is_ai ? ' is-ai' : '') + '">' +
             (c.avatar ? '<img class="reply-avatar" src="' + esc(c.avatar) + '" alt="">' : '') +
-            '<b>' + esc(c.name) + '</b><span>' + esc(c.text) + '</span><span>' + esc(c.ago) + '</span></div>';
+            '<b>' + esc(c.name) + '</b>' +
+            (c.is_ai ? '<em class="ai-tag">AI</em>' : '') +
+            (c.reply_to_name ? '<i class="reply-at">回 @' + esc(c.reply_to_name) + '</i>' : '') +
+            '<span class="reply-text">' + esc(c.text) + '</span>' +
+            (c.likes > 0 ? '<span class="reply-like">♥ ' + c.likes + '</span>' : '') +
+            '<span class="reply-time">' + esc(c.ago) + '</span></div>';
         }).join('');
         var avatar = p.avatar
           ? '<div class="avatar has-img"><img src="' + esc(p.avatar) + '" alt="' + esc(p.name) + '"></div>'

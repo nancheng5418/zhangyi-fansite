@@ -12,10 +12,17 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         admin_redirect('users.php', '');
     }
     $action = (string) ($_POST['action'] ?? '');
-    if ($id > 0 && in_array($action, ['ban', 'unban'], true)) {
-        $db->prepare('UPDATE users SET status = ? WHERE id = ?')
-           ->execute([$action === 'ban' ? 0 : 1, $id]);
-        admin_redirect('user.php?id=' . $id, $action === 'ban' ? 'banned' : 'unbanned');
+    if ($id > 0 && $action === 'ban') {
+        [$until, $banError] = admin_ban_until_from_request($_POST['until'] ?? null, $_POST['days'] ?? 0);
+        if ($banError !== null) {
+            admin_redirect('user.php?id=' . $id, 'banbad');
+        }
+        admin_apply_ban($db, $id, $until);
+        admin_redirect('user.php?id=' . $id, 'banned');
+    }
+    if ($id > 0 && $action === 'unban') {
+        admin_apply_unban($db, $id);
+        admin_redirect('user.php?id=' . $id, 'unbanned');
     }
     admin_redirect('user.php?id=' . $id);
 }
@@ -29,7 +36,7 @@ if ($id <= 0) {
     exit;
 }
 
-$stmt = $db->prepare('SELECT id, username, email, avatar, status, created_at, last_login FROM users WHERE id = ?');
+$stmt = $db->prepare('SELECT id, username, email, avatar, status, banned_until, created_at, last_login FROM users WHERE id = ?');
 $stmt->execute([$id]);
 $u = $stmt->fetch();
 if (!$u) {
@@ -71,17 +78,29 @@ admin_header('users', '用户详情');
     </div>
     <div class="row-actions">
         <a class="btn-line btn-sm" href="users.php">返回用户列表</a>
-        <?php if ((int) $u['status'] === 1): ?>
-            <form method="post" action="user.php?id=<?= (int) $u['id'] ?>" onsubmit="return confirm('停用这个用户？');">
+        <?php if (!user_is_banned($u)): ?>
+            <form method="post" action="user.php?id=<?= (int) $u['id'] ?>" class="ban-form"
+                  onsubmit="return confirm('确定封禁这个用户？');">
                 <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
                 <input type="hidden" name="action" value="ban">
-                <button class="btn-mini danger" type="submit">停用用户</button>
+                <select class="ban-select" name="days" aria-label="封禁时长">
+                    <option value="1">1 天</option>
+                    <option value="3">3 天</option>
+                    <option value="7" selected>7 天</option>
+                    <option value="30">30 天</option>
+                    <option value="90">90 天</option>
+                    <option value="0">永久</option>
+                    <option value="-1">自定义…</option>
+                </select>
+                <input class="ban-time" type="datetime-local" name="until" aria-label="自定义解封时间" hidden>
+                <button class="btn-mini danger" type="submit">封禁</button>
             </form>
         <?php else: ?>
+            <span class="ban-until"><?= e(user_ban_text($u)) ?></span>
             <form method="post" action="user.php?id=<?= (int) $u['id'] ?>">
                 <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
                 <input type="hidden" name="action" value="unban">
-                <button class="btn-mini" type="submit">恢复用户</button>
+                <button class="btn-mini" type="submit">立即解封</button>
             </form>
         <?php endif; ?>
     </div>
@@ -98,7 +117,7 @@ admin_header('users', '用户详情');
     <div class="user-main">
         <div class="user-name-line">
             <h2><?= e($u['username']) ?></h2>
-            <?php if ((int) $u['status'] === 1): ?><span class="badge on">正常</span><?php else: ?><span class="badge off">已停用</span><?php endif; ?>
+            <?php if (!user_is_banned($u)): ?><span class="badge on">正常</span><?php else: ?><span class="badge off">封禁中</span><em class="ban-until"><?= e(user_ban_text($u)) ?></em><?php endif; ?>
         </div>
         <p class="user-email"><?= $u['email'] ? e($u['email']) : '未绑定邮箱' ?></p>
         <div class="user-facts">
@@ -161,4 +180,25 @@ admin_header('users', '用户详情');
         <?php endif; ?>
     </section>
 </div>
+<script>
+(function () {
+    document.querySelectorAll('.ban-form').forEach(function (form) {
+        var sel = form.querySelector('.ban-select');
+        var time = form.querySelector('.ban-time');
+        if (!sel || !time) { return; }
+        function sync() {
+            var custom = sel.value === '-1';
+            time.hidden = !custom;
+            time.required = custom;
+            if (custom && !time.value) {
+                var d = new Date(Date.now() + 7 * 86400000);
+                var pad = function (n) { return String(n).padStart(2, '0'); };
+                time.value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+            }
+        }
+        sel.addEventListener('change', sync);
+        sync();
+    });
+})();
+</script>
 <?php admin_footer(); ?>

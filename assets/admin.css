@@ -285,6 +285,17 @@
   font-size:11px;color:#5f5a52;max-width:1240px;margin:0 auto;
 }
 
+/* 封禁表单 */
+.ban-form{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+.ban-select,.ban-time{
+  background:#0d0d0e;border:1px solid var(--line);border-radius:5px;color:var(--text);
+  font-size:11.5px;padding:5px 7px;outline:none;
+}
+.ban-select:focus,.ban-time:focus{border-color:var(--gold);}
+.ban-time{color-scheme:dark;max-width:190px;}
+.ban-until{font-size:10.5px;color:#c9948c;font-style:normal;display:inline-block;margin-top:3px;line-height:1.5;}
+.row-actions .ban-until{margin:0 6px 0 0;}
+
 /* 响应式 */
 @media(max-width:1080px){
   .admin-cards{grid-template-columns:repeat(3,1fr);}

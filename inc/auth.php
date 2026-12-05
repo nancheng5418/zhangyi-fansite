@@ -154,8 +154,71 @@ function login_as(array $user): void
 function find_user_by_email(string $email): ?array
 {
     global $db;
-    $stmt = $db->prepare('SELECT id, username, email, avatar, status, created_at, password_hash FROM users WHERE email = ? LIMIT 1');
+    $stmt = $db->prepare('SELECT id, username, email, avatar, status, banned_until, created_at, password_hash FROM users WHERE email = ? LIMIT 1');
     $stmt->execute([$email]);
     $row = $stmt->fetch();
-    return $row ?: null;
+    if (!$row) {
+        return null;
+    }
+    return maybe_lift_ban($row);
+}
+
+/* ---------------- 封禁（支持到期时间） ---------------- */
+
+/** 封禁到期时间戳；null 表示永久封禁 */
+function user_ban_until_ts(array $u): ?int
+{
+    $v = $u['banned_until'] ?? null;
+    if ($v === null || $v === '' ) {
+        return null;
+    }
+    $ts = strtotime((string) $v);
+    return $ts === false ? null : $ts;
+}
+
+/** 当前是否处于封禁中（过期封禁视为已解封） */
+function user_is_banned(array $u): bool
+{
+    if ((int) ($u['status'] ?? 1) !== 0) {
+        return false;
+    }
+    $ts = user_ban_until_ts($u);
+    return $ts === null || $ts > time();
+}
+
+/** 解封时间文案 */
+function user_ban_text(array $u): string
+{
+    $ts = user_ban_until_ts($u);
+    if ($ts === null) {
+        return '永久封禁';
+    }
+    return date('Y-m-d H:i', $ts) . ' 解封';
+}
+
+/** 给用户看的封禁提示 */
+function user_ban_notice(array $u): string
+{
+    return '该账号已被封禁（' . user_ban_text($u) . '），期间不能登录、发帖、回应或点赞。';
+}
+
+/** 过期自动解封：把 status 改回 1 并清空到期时间 */
+function maybe_lift_ban(array $u): array
+{
+    global $db;
+    if ((int) ($u['status'] ?? 1) !== 0) {
+        return $u;
+    }
+    $ts = user_ban_until_ts($u);
+    if ($ts === null || $ts > time()) {
+        return $u;
+    }
+    try {
+        $db->prepare('UPDATE users SET status = 1, banned_until = NULL WHERE id = ?')->execute([(int) $u['id']]);
+        $u['status'] = 1;
+        $u['banned_until'] = null;
+    } catch (Throwable $e) {
+        // 解封失败就当作仍然封禁，避免误放行
+    }
+    return $u;
 }

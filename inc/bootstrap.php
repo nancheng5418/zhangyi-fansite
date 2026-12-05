@@ -58,7 +58,21 @@ $db = db();
 require_once __DIR__ . '/settings.php';
 require_once __DIR__ . '/mailer.php';
 require_once __DIR__ . '/moderation.php';
+require_once __DIR__ . '/engage.php';
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/schema.php';
+
+/* 旧库自动补字段：只用标记文件跑一次，避免每次请求都查表结构 */
+try {
+    $zySchemaFlag = dirname(__DIR__) . '/storage/.schema_ban_v1';
+    if (!is_file($zySchemaFlag)) {
+        if (zy_ensure_user_ban_column(db())) {
+            @file_put_contents($zySchemaFlag, date('Y-m-d H:i:s'));
+        }
+    }
+} catch (Throwable $e) {
+    error_log('[zhangyi] 结构自检失败：' . $e->getMessage());
+}
 
 /** 当前登录用户，未登录返回 null */
 function current_user(): ?array
@@ -80,10 +94,10 @@ function current_user(): ?array
         return null;
     }
     $_SESSION['user_last_seen'] = time();
-    $stmt = $db->prepare('SELECT id, username, email, avatar, status, created_at, last_login FROM users WHERE id = ?');
+    $stmt = $db->prepare('SELECT id, username, email, avatar, status, banned_until, created_at, last_login FROM users WHERE id = ?');
     $stmt->execute([(int) $_SESSION['uid']]);
     $row = $stmt->fetch();
-    $user = $row ?: null;
+    $user = $row ? maybe_lift_ban($row) : null;
     if (!$user) {
         unset($_SESSION['uid']);
     }
@@ -97,8 +111,8 @@ function require_user(): array
     if (!$u) {
         err('请先登录', 401);
     }
-    if (isset($u['status']) && (int) $u['status'] === 0) {
-        err('这个账号已被停用，请联系站长', 403);
+    if (user_is_banned($u)) {
+        err(user_ban_notice($u), 403);
     }
     return $u;
 }

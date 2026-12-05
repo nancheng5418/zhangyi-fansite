@@ -21,6 +21,8 @@ $flashMap = [
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     if (!csrf_ok($_POST['csrf'] ?? null)) {
         $error = '页面已过期，请刷新后重试。';
+    } elseif (user_is_banned($user)) {
+        $error = '账号封禁期间不能修改资料或密码，' . user_ban_text($user) . '。';
     } else {
         $action = (string) ($_POST['action'] ?? 'profile');
 
@@ -238,6 +240,14 @@ require __DIR__ . '/inc/header.php';
         <div class="form-msg bad account-flash"><?= e($error) ?></div>
     <?php elseif (isset($_GET['msg'], $flashMap[$_GET['msg']])): ?>
         <div class="form-msg good account-flash"><?= e($flashMap[$_GET['msg']]) ?></div>
+    <?php endif; ?>
+
+    <?php if (user_is_banned($user)): ?>
+        <div class="ban-card">
+            <div class="ban-card-head"><span>账号状态</span><em>BANNED</em></div>
+            <p class="ban-card-main">账号已被封禁，<?= e(user_ban_text($user)) ?>。</p>
+            <p class="ban-card-sub">封禁期间不能登录、发帖、回应或点赞，已发布的内容保留。到期后自动解封，无需操作。</p>
+        </div>
     <?php endif; ?>
 
     <div class="account-grid">
