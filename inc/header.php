@@ -17,7 +17,7 @@ if ($meAvatar !== '' && !is_file(__DIR__ . '/../' . $meAvatar)) {
 <title><?= e($TITLE) ?></title>
 <meta name="description" content="演员张译的非官方影迷整理页面：演员档案、作品年表、荣誉与译家人社区。">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261206h">
+<link rel="stylesheet" href="assets/style.css?v=20261206i">
 <link rel="stylesheet" href="assets/motion.css?v=20261206e">
 <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('js-fallback')},2500);</script>

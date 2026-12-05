@@ -19,6 +19,8 @@ usort($list, function (array $a, array $b): int {
         <span class="sec-line"></span>
     </div>
 
+    <p class="works-tip">每部作品都可以点「在线观看」跳到官方平台查找正片。B站、央视频常有免费正片，爱奇艺 / 腾讯视频 / 优酷是否免费以平台页面为准；本站不提供片源，也不接盗版站。</p>
+
     <div class="filters" id="workFilters">
         <button class="filter on" data-type="all">全部</button>
         <button class="filter" data-type="电影">电影</button>
@@ -38,6 +40,12 @@ usort($list, function (array $a, array $b): int {
                 <?php if (!empty($w['award'])): ?>
                     <span class="w-award"><?= e($w['award']) ?></span>
                 <?php endif; ?>
+                <div class="w-watch">
+                    <span class="w-watch-label">在线观看</span>
+                    <?php foreach (watch_links($w) as $pname => $purl): ?>
+                        <a href="<?= e($purl) ?>" target="_blank" rel="noopener noreferrer nofollow"><?= e($pname) ?></a>
+                    <?php endforeach; ?>
+                </div>
             </article>
         <?php endforeach; ?>
     </div>

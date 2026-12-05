@@ -818,6 +818,10 @@ try {
                 $list = array_values(array_filter($list, static fn($w) => $w['type'] === $type));
             }
             usort($list, static fn($a, $b) => $b['year'] <=> $a['year']);
+            $list = array_map(static function (array $w): array {
+                $w['watch'] = watch_links($w);
+                return $w;
+            }, $list);
             json_out(ok(['works' => $list, 'total' => count($list)]));
 
         case 'honors':

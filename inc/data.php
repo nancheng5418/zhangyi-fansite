@@ -94,3 +94,18 @@ const SEED_POSTS = [
      'text' => '今晚补《三大队》。程兵最后那句“任务完成”，声音很轻，像把十二年的东西一起放下了。看完在客厅坐了十分钟。',
      'comments' => []],
 ];
+
+/**
+ * 作品站外观看入口：只接官方平台搜索页，不接任何盗版站。
+ * 生成链接时带上片名，用户在平台内直接搜到正片；是否免费/需会员以平台页面为准。
+ */
+function watch_links(array $work): array
+{
+    $q = rawurlencode((string) $work['title']);
+    return [
+        '爱奇艺'   => 'https://so.iqiyi.com/so/q_' . $q,
+        '腾讯视频' => 'https://v.qq.com/x/search/?q=' . $q,
+        '优酷'     => 'https://so.youku.com/search_video/q_' . $q,
+        'B站'      => 'https://search.bilibili.com/all?keyword=' . $q,
+    ];
+}
