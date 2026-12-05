@@ -1,0 +1,67 @@
+KSWeb（安卓手机）部署步骤
+
+【一、先装组件】
+1. 安装 KSWeb，第一次打开时给它“所有文件访问/存储”权限；在系统设置里允许它后台运行、关闭电池优化，否则息屏后网站会停。
+2. 打开 KSWeb：
+   - Web Server 选 Apache（正式站推荐：能读 .htaccess，目录保护更完整）；测试也可选 Lighttpd/Nginx。端口保持 8080，点启动。
+   - PHP 选 8.2（没有就选 8.1 或 7.4），在 PHP 设置里确认 pdo_mysql、mbstring、fileinfo、openssl、curl 都已启用。
+   - MySQL 选 5.7.34，端口 3306，点启动。旧版 KSWeb 只有 5.6.38 的话，升级 KSWeb；本项目安装页要求 5.7 以上。
+3. 三个组件都显示 Running 再往下做。
+
+【二、把网站文件放进去】
+1. 把压缩包下载到手机，用系统文件管理或 MT 管理器解压。
+2. 打开 KSWeb 的 Apache / Lighttpd（或 Nginx）标签，看 File root / 根目录，常见是：
+   /storage/emulated/0/htdocs
+   或 /mnt/sdcard/htdocs
+   以你手机上 KSWeb 实际显示的路径为准。
+3. 把解压出来的 index.php、inc、admin、assets、uploads、storage 等，直接放进这个根目录。
+   正确：htdocs/index.php
+   错误：htdocs/张译影迷站-MySQL版/index.php（多套了一层）
+4. 如果文件管理器提示覆盖，选覆盖。
+
+【三、安装】
+1. 手机浏览器打开：
+   http://127.0.0.1:8080/install.php
+   不要用 file:// 打开文件，必须走 http。
+2. 填写：
+   - 数据库地址：127.0.0.1
+   - 端口：3306
+   - 数据库名：zhangyi（没有会自动建）
+   - 数据库用户名：root
+   - 数据库密码：留空（KSWeb 默认 root 空密码；你改过就填改过的）
+   - 管理员账号、密码：自己设，至少 6 位
+3. 点“开始安装”，看到“安装完成”即可。
+4. 如果提示数据库不存在且没有创建权限：
+   在 KSWeb 工具里安装 phpMyAdmin（默认端口 8001 或 8000，以实际为准），
+   用 root、空密码登录，新建数据库 zhangyi，排序规则选 utf8mb4_unicode_ci，
+   再回 install.php 安装。
+5. 安装完，用文件管理器删除根目录的 install.php、upgrade.php、check.php。
+
+【四、配置邮件和 AI】
+1. 手机浏览器打开：
+   http://127.0.0.1:8080/admin/login.php
+   用安装时设的管理员账号登录。
+2. 进「邮件 / AI 设置」：
+   - 邮件方式选 SMTP。
+   - QQ 邮箱示例：服务器 smtp.qq.com，端口 465，加密 SSL，账号填完整 QQ 邮箱，密码填“授权码”（不是 QQ 登录密码）。
+   - 163 邮箱：smtp.163.com，465，SSL，密码填授权码。
+   - 前台只允许常用邮箱后缀（QQ / 163 / 126 / Gmail / Outlook / iCloud 等）；临时邮箱会被拒绝，这是正常防护。
+   - 保存后点“发送测试”，能收到再上线。
+3. AI 审核：填 DeepSeek / OpenAI 兼容接口地址、模型名、API Key；保存后点“测试 AI 接口”。
+   不填也能用，只走本地敏感词；手机必须能上网。
+
+【五、访问地址】
+- 手机自己访问：http://127.0.0.1:8080
+- 同一 Wi-Fi 下的电脑/平板：http://手机局域网IP:8080
+  手机 IP 在 KSWeb 状态页或系统 Wi-Fi 设置里看，例如 192.168.1.23。
+- 外网访问：手机卡网络通常没有公网 IP，需要内网穿透/端口映射；长期公开使用建议换正常虚拟主机或云服务器。
+
+【六、常见问题】
+1. 打开是文件下载或源码：地址写成了 file://，改用 http://127.0.0.1:8080/install.php。
+2. 打不开 127.0.0.1:8080：KSWeb 的 Web Server 没启动，或端口不是 8080，按实际端口访问。
+3. 安装提示 MySQL 版本低：KSWeb 的 MySQL 组件没切到 5.7.34，或装的是旧版 KSWeb。
+4. 安装提示连不上数据库：MySQL 没启动，或端口不是 3306，或密码不是空。
+5. 收不到验证码：后台 SMTP 没配好；QQ/163 要填授权码；先点“发送测试”。
+6. 头像传不上：确认 htdocs/uploads/avatars 目录存在；KSWeb 要有存储权限。
+7. 息屏后网站停了：KSWeb 设置里开后台常驻/锁 Wi-Fi，系统电池优化里允许 KSWeb 不受限制。
+8. 换手机/重装：先备份数据库（phpMyAdmin 导出）和 uploads/avatars 文件夹。

@@ -1,0 +1,17 @@
+# 本地配置（数据库密码等），绝不入库
+config.php
+admin/config.local.php
+.env
+
+# 运行时数据
+storage/*.sqlite
+storage/rate/
+storage/backups/
+storage/cache/
+uploads/avatars/*
+!uploads/avatars/index.html
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+*.log

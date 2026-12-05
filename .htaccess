@@ -1,0 +1,14 @@
+# 基础防护（Apache 生效；KSWeb 请优先选 Apache）
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>
+
+# 配置文件和说明文档不允许直接访问
+<FilesMatch "^(config\.php|config\.sample\.php|README\.md|KSWeb部署步骤\.txt|先看我-部署说明\.txt|composer\.(json|lock)|\.env)$">
+    Require all denied
+</FilesMatch>
