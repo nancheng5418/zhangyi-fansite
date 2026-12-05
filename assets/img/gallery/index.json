@@ -9,57 +9,57 @@
       "items": [
         {
           "file": "portrait/p01.jpg",
-          "thumb": "portrait/thumbs/p01.jpg",
+          "thumb": "portrait/thumbs/p01.webp",
           "title": "黑白质感写真",
           "meta": "2018 · 黑白肖像",
           "w": 690,
           "h": 1005,
-          "preview": "portrait/preview/p01.jpg"
+          "preview": "portrait/preview/p01.webp"
         },
         {
           "file": "portrait/p02.jpg",
-          "thumb": "portrait/thumbs/p02.jpg",
+          "thumb": "portrait/thumbs/p02.webp",
           "title": "白衣清爽写真",
           "meta": "早年写真",
           "w": 699,
           "h": 1000,
-          "preview": "portrait/preview/p02.jpg"
+          "preview": "portrait/preview/p02.webp"
         },
         {
           "file": "portrait/p03.jpg",
-          "thumb": "portrait/thumbs/p03.jpg",
+          "thumb": "portrait/thumbs/p03.webp",
           "title": "夜色黑西装",
           "meta": "活动写真",
           "w": 500,
           "h": 752,
-          "preview": "portrait/preview/p03.jpg"
+          "preview": "portrait/preview/p03.webp"
         },
         {
           "file": "portrait/p04.jpg",
-          "thumb": "portrait/thumbs/p04.jpg",
+          "thumb": "portrait/thumbs/p04.webp",
           "title": "《三大队》黑白侧影",
           "meta": "2023 · 宣传写真",
           "w": 990,
           "h": 1280,
-          "preview": "portrait/preview/p04.jpg"
+          "preview": "portrait/preview/p04.webp"
         },
         {
           "file": "portrait/p05.jpg",
-          "thumb": "portrait/thumbs/p05.jpg",
+          "thumb": "portrait/thumbs/p05.webp",
           "title": "丹宁外套近景",
           "meta": "日常写真",
           "w": 500,
           "h": 885,
-          "preview": "portrait/preview/p05.jpg"
+          "preview": "portrait/preview/p05.webp"
         },
         {
           "file": "portrait/p06.jpg",
-          "thumb": "portrait/thumbs/p06.jpg",
+          "thumb": "portrait/thumbs/p06.webp",
           "title": "硬汉烟熏",
           "meta": "2012 · 杂志写真",
           "w": 560,
           "h": 840,
-          "preview": "portrait/preview/p06.jpg"
+          "preview": "portrait/preview/p06.webp"
         }
       ]
     },
@@ -72,156 +72,156 @@
       "items": [
         {
           "file": "stills/s01.jpg",
-          "thumb": "stills/thumbs/s01.jpg",
+          "thumb": "stills/thumbs/s01.webp",
           "title": "《士兵突击》史今",
           "meta": "2006 · 钢七连三班班长",
           "w": 1415,
           "h": 1600,
-          "preview": "stills/preview/s01.jpg"
+          "preview": "stills/preview/s01.webp"
         },
         {
           "file": "stills/s02.jpg",
-          "thumb": "stills/thumbs/s02.jpg",
+          "thumb": "stills/thumbs/s02.webp",
           "title": "《士兵突击》史今 · 敬礼",
           "meta": "2006 · 剧集",
           "w": 1280,
           "h": 800,
-          "preview": "stills/preview/s02.jpg"
+          "preview": "stills/preview/s02.webp"
         },
         {
           "file": "stills/s03.jpg",
-          "thumb": "stills/thumbs/s03.jpg",
+          "thumb": "stills/thumbs/s03.webp",
           "title": "《士兵突击》史今 · 回眸",
           "meta": "2006 · 剧集",
           "w": 800,
           "h": 1154,
-          "preview": "stills/preview/s03.jpg"
+          "preview": "stills/preview/s03.webp"
         },
         {
           "file": "stills/s04.jpg",
-          "thumb": "stills/thumbs/s04.jpg",
+          "thumb": "stills/thumbs/s04.webp",
           "title": "《我的团长我的团》战火中的孟烦了",
           "meta": "2009 · 剧集",
           "w": 1600,
           "h": 1066,
-          "preview": "stills/preview/s04.jpg"
+          "preview": "stills/preview/s04.webp"
         },
         {
           "file": "stills/s05.jpg",
-          "thumb": "stills/thumbs/s05.jpg",
+          "thumb": "stills/thumbs/s05.webp",
           "title": "《我的团长我的团》孟烦了 · 持枪",
           "meta": "2009 · 剧集",
           "w": 500,
           "h": 333,
-          "preview": "stills/preview/s05.jpg"
+          "preview": "stills/preview/s05.webp"
         },
         {
           "file": "stills/s06.jpg",
-          "thumb": "stills/thumbs/s06.jpg",
+          "thumb": "stills/thumbs/s06.webp",
           "title": "《悬崖之上》雪中礼帽",
           "meta": "2021 · 饰 张宪臣",
           "w": 1280,
           "h": 811,
-          "preview": "stills/preview/s06.jpg"
+          "preview": "stills/preview/s06.webp"
         },
         {
           "file": "stills/s07.jpg",
-          "thumb": "stills/thumbs/s07.jpg",
+          "thumb": "stills/thumbs/s07.webp",
           "title": "《悬崖之上》举枪",
           "meta": "2021 · 饰 张宪臣",
           "w": 1000,
           "h": 667,
-          "preview": "stills/preview/s07.jpg"
+          "preview": "stills/preview/s07.webp"
         },
         {
           "file": "stills/s08.jpg",
-          "thumb": "stills/thumbs/s08.jpg",
+          "thumb": "stills/thumbs/s08.webp",
           "title": "《红海行动》杨锐队长",
           "meta": "2018 · 饰 杨锐",
           "w": 1380,
           "h": 862,
-          "preview": "stills/preview/s08.jpg"
+          "preview": "stills/preview/s08.webp"
         },
         {
           "file": "stills/s09.jpg",
-          "thumb": "stills/thumbs/s09.jpg",
+          "thumb": "stills/thumbs/s09.webp",
           "title": "《红海行动》巷战",
           "meta": "2018 · 饰 杨锐",
           "w": 1600,
           "h": 900,
-          "preview": "stills/preview/s09.jpg"
+          "preview": "stills/preview/s09.webp"
         },
         {
           "file": "stills/s10.jpg",
-          "thumb": "stills/thumbs/s10.jpg",
+          "thumb": "stills/thumbs/s10.webp",
           "title": "《狂飙》安欣 · 警帽",
           "meta": "2023 · 饰 安欣",
           "w": 1291,
           "h": 1600,
-          "preview": "stills/preview/s10.jpg"
+          "preview": "stills/preview/s10.webp"
         },
         {
           "file": "stills/s11.jpg",
-          "thumb": "stills/thumbs/s11.jpg",
+          "thumb": "stills/thumbs/s11.webp",
           "title": "《狂飙》安欣 · 西装",
           "meta": "2023 · 饰 安欣",
           "w": 1079,
           "h": 1218,
-          "preview": "stills/preview/s11.jpg"
+          "preview": "stills/preview/s11.webp"
         },
         {
           "file": "stills/s12.jpg",
-          "thumb": "stills/thumbs/s12.jpg",
+          "thumb": "stills/thumbs/s12.webp",
           "title": "《三大队》程兵 · 办公室",
           "meta": "2023 · 饰 程兵",
           "w": 1178,
           "h": 883,
-          "preview": "stills/preview/s12.jpg"
+          "preview": "stills/preview/s12.webp"
         },
         {
           "file": "stills/s13.jpg",
-          "thumb": "stills/thumbs/s13.jpg",
+          "thumb": "stills/thumbs/s13.webp",
           "title": "《万里归途》宗大伟",
           "meta": "2022 · 饰 宗大伟",
           "w": 720,
           "h": 540,
-          "preview": "stills/preview/s13.jpg"
+          "preview": "stills/preview/s13.webp"
         },
         {
           "file": "stills/s14.jpg",
-          "thumb": "stills/thumbs/s14.jpg",
+          "thumb": "stills/thumbs/s14.webp",
           "title": "《万里归途》角色海报",
           "meta": "2022 · 饰 宗大伟",
           "w": 1192,
           "h": 1600,
-          "preview": "stills/preview/s14.jpg"
+          "preview": "stills/preview/s14.webp"
         },
         {
           "file": "stills/s15.jpg",
-          "thumb": "stills/thumbs/s15.jpg",
+          "thumb": "stills/thumbs/s15.webp",
           "title": "《满江红》何立",
           "meta": "2023 · 饰 何立",
           "w": 1270,
           "h": 793,
-          "preview": "stills/preview/s15.jpg"
+          "preview": "stills/preview/s15.webp"
         },
         {
           "file": "stills/s16.jpg",
-          "thumb": "stills/thumbs/s16.jpg",
+          "thumb": "stills/thumbs/s16.webp",
           "title": "《一秒钟》胶片海报",
           "meta": "2020 · 饰 张九声",
           "w": 600,
           "h": 839,
-          "preview": "stills/preview/s16.jpg"
+          "preview": "stills/preview/s16.webp"
         },
         {
           "file": "stills/s17.jpg",
-          "thumb": "stills/thumbs/s17.jpg",
+          "thumb": "stills/thumbs/s17.webp",
           "title": "《一秒钟》擦胶片",
           "meta": "2020 · 饰 张九声",
           "w": 1152,
           "h": 720,
-          "preview": "stills/preview/s17.jpg"
+          "preview": "stills/preview/s17.webp"
         }
       ]
     },
@@ -234,48 +234,48 @@
       "items": [
         {
           "file": "event/e01.jpg",
-          "thumb": "event/thumbs/e01.jpg",
+          "thumb": "event/thumbs/e01.webp",
           "title": "第23届白玉兰奖红毯",
           "meta": "2017 · 上海",
           "w": 640,
           "h": 962,
-          "preview": "event/preview/e01.jpg"
+          "preview": "event/preview/e01.webp"
         },
         {
           "file": "event/e02.jpg",
-          "thumb": "event/thumbs/e02.jpg",
+          "thumb": "event/thumbs/e02.webp",
           "title": "第20届华表奖红毯",
           "meta": "2025 · 青岛",
           "w": 640,
           "h": 453,
-          "preview": "event/preview/e02.jpg"
+          "preview": "event/preview/e02.webp"
         },
         {
           "file": "event/e03.jpg",
-          "thumb": "event/thumbs/e03.jpg",
+          "thumb": "event/thumbs/e03.webp",
           "title": "北京国际电影节红毯",
           "meta": "2026 · 北京",
           "w": 700,
           "h": 1050,
-          "preview": "event/preview/e03.jpg"
+          "preview": "event/preview/e03.webp"
         },
         {
           "file": "event/e04.jpg",
-          "thumb": "event/thumbs/e04.jpg",
+          "thumb": "event/thumbs/e04.webp",
           "title": "上海国际电影节闭幕红毯",
           "meta": "2018 · 上海",
           "w": 853,
           "h": 1280,
-          "preview": "event/preview/e04.jpg"
+          "preview": "event/preview/e04.webp"
         },
         {
           "file": "event/e05.jpg",
-          "thumb": "event/thumbs/e05.jpg",
+          "thumb": "event/thumbs/e05.webp",
           "title": "戛纳电影节红毯",
           "meta": "2015 · 戛纳",
           "w": 474,
           "h": 711,
-          "preview": "event/preview/e05.jpg"
+          "preview": "event/preview/e05.webp"
         }
       ]
     },
@@ -288,84 +288,84 @@
       "items": [
         {
           "file": "bts/b01.jpg",
-          "thumb": "bts/thumbs/b01.jpg",
+          "thumb": "bts/thumbs/b01.webp",
           "title": "路演 · 为粉丝蹲下",
           "meta": "《悬崖之上》路演",
           "w": 519,
           "h": 868,
-          "preview": "bts/preview/b01.jpg"
+          "preview": "bts/preview/b01.webp"
         },
         {
           "file": "bts/b02.jpg",
-          "thumb": "bts/thumbs/b02.jpg",
+          "thumb": "bts/thumbs/b02.webp",
           "title": "路演 · 成都站",
           "meta": "《三大队》",
           "w": 550,
           "h": 413,
-          "preview": "bts/preview/b02.jpg"
+          "preview": "bts/preview/b02.webp"
         },
         {
           "file": "bts/b03.jpg",
-          "thumb": "bts/thumbs/b03.jpg",
+          "thumb": "bts/thumbs/b03.webp",
           "title": "路演 · 杭州站",
           "meta": "《红海行动》",
           "w": 540,
           "h": 359,
-          "preview": "bts/preview/b03.jpg"
+          "preview": "bts/preview/b03.webp"
         },
         {
           "file": "bts/b04.jpg",
-          "thumb": "bts/thumbs/b04.jpg",
+          "thumb": "bts/thumbs/b04.webp",
           "title": "路演 · 深圳站",
           "meta": "《三大队》",
           "w": 768,
           "h": 1152,
-          "preview": "bts/preview/b04.jpg"
+          "preview": "bts/preview/b04.webp"
         },
         {
           "file": "bts/b05.jpg",
-          "thumb": "bts/thumbs/b05.jpg",
+          "thumb": "bts/thumbs/b05.webp",
           "title": "西安站 · 观众大合影",
           "meta": "《神探之痕迹》2026.10.05 · UME西安小寨店",
           "w": 3200,
           "h": 2133,
-          "preview": "bts/preview/b05.jpg"
+          "preview": "bts/preview/b05.webp"
         },
         {
           "file": "bts/b06.jpg",
-          "thumb": "bts/thumbs/b06.jpg",
+          "thumb": "bts/thumbs/b06.webp",
           "title": "天津站 · 观众大合影",
           "meta": "《神探之痕迹》2026.10.12",
           "w": 5431,
           "h": 3621,
-          "preview": "bts/preview/b06.jpg"
+          "preview": "bts/preview/b06.webp"
         },
         {
           "file": "bts/b07.jpg",
-          "thumb": "bts/thumbs/b07.jpg",
+          "thumb": "bts/thumbs/b07.webp",
           "title": "重庆站 · 观众大合影",
           "meta": "《神探之痕迹》2026.10.11",
           "w": 5806,
           "h": 3869,
-          "preview": "bts/preview/b07.jpg"
+          "preview": "bts/preview/b07.webp"
         },
         {
           "file": "bts/b08.jpg",
-          "thumb": "bts/thumbs/b08.jpg",
+          "thumb": "bts/thumbs/b08.webp",
           "title": "深圳站 · 观众大合影",
           "meta": "《神探之痕迹》2026.10.03",
           "w": 6960,
           "h": 4640,
-          "preview": "bts/preview/b08.jpg"
+          "preview": "bts/preview/b08.webp"
         },
         {
           "file": "bts/b09.jpg",
-          "thumb": "bts/thumbs/b09.jpg",
+          "thumb": "bts/thumbs/b09.webp",
           "title": "西安站 · 台上分享",
           "meta": "《神探之痕迹》2026.10.05",
           "w": 2133,
           "h": 3200,
-          "preview": "bts/preview/b09.jpg"
+          "preview": "bts/preview/b09.webp"
         }
       ]
     }

@@ -56,6 +56,7 @@ require __DIR__ . '/inc/header.php';
                     <div class="gal-card"
                          data-cat="<?= e($c['key']) ?>"
                          data-src="assets/img/gallery/<?= e($p['preview'] ?? $p['thumb']) ?>"
+                         data-orig="assets/img/gallery/<?= $file ?>"
                          data-title="<?= e($p['title']) ?>"
                          data-meta="<?= e($p['meta']) ?>"
                          data-dl="download.php?f=<?= $file ?>&amp;name=<?= $name ?>"
@@ -104,5 +105,5 @@ require __DIR__ . '/inc/header.php';
     </div>
 </div>
 
-<script src="assets/gallery.js?v=20261206a"></script>
+<script src="assets/gallery.js?v=20261206c"></script>
 <?php require __DIR__ . '/inc/footer.php'; ?>

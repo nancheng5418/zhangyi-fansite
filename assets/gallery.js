@@ -30,13 +30,35 @@
     function paint(index) {
         if (!list.length) { return; }
         at = (index + list.length) % list.length;
-        var card = list[at];
+        var card  = list[at];
+        var token = at;
         img.src = card.dataset.src;
         img.alt = card.dataset.title;
         elTitle.textContent = card.dataset.title;
         elMeta.textContent  = card.dataset.meta;
         elCount.textContent = card.dataset.count + ' · ' + (at + 1) + '/' + list.length;
         elDl.href = card.dataset.dl;
+
+        // 先秒开压缩图，再在后台换成原图（省流量模式跳过）
+        var orig = card.dataset.orig;
+        var conn = navigator.connection || {};
+        var slow = conn.saveData || /(^|-)2g$|(^|-)3g$/.test(conn.effectiveType || '');
+        if (orig && !slow) {
+            var full = new Image();
+            full.onload = function () {
+                if (token === at && !lb.hidden) { img.src = orig; }
+            };
+            full.src = orig;
+        }
+
+        // 预取前后两张的压缩图，翻页更顺
+        [at + 1, at - 1].forEach(function (i) {
+            var c = list[(i + list.length) % list.length];
+            if (!c || c.dataset.pre) { return; }
+            c.dataset.pre = '1';
+            var im = new Image();
+            im.src = c.dataset.src;
+        });
     }
 
     function open(card) {
