@@ -64,6 +64,7 @@
 .block-more{font-size:11.5px;color:var(--dim);}
 .block-more:hover{color:var(--gold-soft);}
 .admin-cols{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:14px;align-items:start;}
+.account-cols{grid-template-columns:minmax(0,460px) minmax(0,1fr);}
 .admin-side{display:flex;flex-direction:column;}
 .admin-tip{font-size:11.5px;line-height:1.75;color:var(--dim);margin-top:10px;}
 
@@ -112,7 +113,7 @@
 .info-list li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px;}
 .info-list li:last-child{border-bottom:none;}
 .info-list span{color:var(--dim);}
-.info-list strong{font-weight:400;color:var(--text);text-align:right;}
+.info-list strong{font-weight:400;color:var(--text);text-align:right;word-break:break-word;}
 .info-list a{color:var(--gold-soft);}
 
 /* 折叠回应 */
@@ -294,7 +295,7 @@
   .user-stat-grid{min-width:0;width:100%;}
 }
 @media(max-width:900px){
-  .admin-cols,.user-cols{grid-template-columns:1fr;}
+  .admin-cols,.user-cols,.account-cols{grid-template-columns:1fr;}
 }
 @media(max-width:760px){
   .admin-top{flex-wrap:wrap;height:auto;padding:8px 14px;}

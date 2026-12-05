@@ -39,7 +39,7 @@ admin_header('settings', '账号设置');
     </div>
 </div>
 
-<div class="admin-cols" style="grid-template-columns:minmax(0,460px) minmax(0,1fr);">
+<div class="admin-cols account-cols">
     <section class="admin-block">
         <div class="block-head"><h2>修改密码</h2></div>
         <?php if ($error): ?><div class="admin-flash bad"><span><?= e($error) ?></span></div><?php endif; ?>
