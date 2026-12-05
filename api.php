@@ -954,37 +954,72 @@ try {
 
         /* ---------------- 意见反馈：前台提交，后台回信 ---------------- */
         case 'feedback_submit':
-            $fbEmail   = normalize_email(str_param($input, 'email', 120));
+            $fbUid = (int) ($_SESSION['uid'] ?? 0);
+            if ($fbUid <= 0) {
+                err('反馈需要先用账号登录，登录后会自动带上你的邮箱', 401);
+            }
+
+            $meStmt = $db->prepare('SELECT username, email FROM users WHERE id = ? LIMIT 1');
+            $meStmt->execute([$fbUid]);
+            $meRow = $meStmt->fetch();
+            if (!$meRow) {
+                err('账号状态异常，请重新登录', 401);
+            }
+
+            $fbEmail = normalize_email((string) $meRow['email']);
+            if (!zy_valid_email($fbEmail)) {
+                err('你的账号还没有绑定邮箱，先去个人中心补上再反馈');
+            }
+
             $fbContent = str_param($input, 'content', 1000);
-            $fbName    = str_param($input, 'name', 20);
             $fbPage    = str_param($input, 'page', 120);
 
-            if (!zy_valid_email($fbEmail)) {
-                err('请填写一个能收到回信的邮箱');
-            }
             if (mb_strlen($fbContent, 'UTF-8') < 5) {
                 err('反馈内容至少写 5 个字，方便我们判断问题');
             }
             if (mb_strlen($fbContent, 'UTF-8') > 1000) {
                 err('反馈内容最多 1000 字');
             }
-            $fbUid = (int) ($_SESSION['uid'] ?? 0);
-            $stmt = $db->prepare('INSERT INTO feedback (user_id, name, email, content, page, ip, status, created_at)
-                                  VALUES (?, ?, ?, ?, ?, ?, 0, ?)');
+
+            /* 设备指纹：前端算好带上（32 位十六进制）；缺失或不合法时用 UA + IP 兜底，保证限频不会失效 */
+            $fbFpRaw = str_param($input, 'fp', 64);
+            $fbFp = preg_match('/^[a-f0-9]{8,64}$/i', $fbFpRaw) ? strtolower($fbFpRaw) : '';
+            if ($fbFp === '') {
+                $fbFp = substr(sha1((string) ($_SERVER['HTTP_USER_AGENT'] ?? '') . '|' . $ip), 0, 32);
+            }
+
+            /* 同一 IP + 同一设备，10 分钟内只能发一条 */
+            $ck = $db->prepare('SELECT created_at FROM feedback
+                                WHERE ip = ? AND fingerprint = ? AND created_at > ?
+                                ORDER BY id DESC LIMIT 1');
+            $ck->execute([$ip, $fbFp, date('Y-m-d H:i:s', time() - 600)]);
+            $lastFb = $ck->fetch();
+            if ($lastFb) {
+                $wait = 600 - (time() - strtotime((string) $lastFb['created_at']));
+                if ($wait < 1) {
+                    $wait = 1;
+                }
+                $mins = (int) ceil($wait / 60);
+                err('同一 IP 和设备 10 分钟只能提交一次反馈，请 ' . $mins . ' 分钟后再来', 429);
+            }
+
+            $stmt = $db->prepare('INSERT INTO feedback (user_id, name, email, content, page, ip, fingerprint, status, created_at)
+                                  VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)');
             $stmt->execute([
                 $fbUid,
-                $fbName !== '' ? $fbName : '匿名影迷',
+                (string) $meRow['username'],
                 $fbEmail,
                 $fbContent,
                 $fbPage,
                 $ip,
+                $fbFp,
                 date('Y-m-d H:i:s'),
             ]);
             $fbId = (int) $db->lastInsertId();
-            security_log('feedback_new', 'id=' . $fbId . ' email=' . $fbEmail);
+            security_log('feedback_new', 'id=' . $fbId . ' uid=' . $fbUid . ' fp=' . $fbFp);
             json_out(ok([
                 'id'      => $fbId,
-                'message' => '反馈已收到，站长看到后会回信到 ' . $fbEmail,
+                'message' => '反馈已收到，站长回复会发到 ' . mask_email($fbEmail),
             ]));
 
         default:

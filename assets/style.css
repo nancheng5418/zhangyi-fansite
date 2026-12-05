@@ -624,3 +624,14 @@ html.lb-on{overflow:hidden;}
 .w-watch a{font-size:11px;color:var(--dim);border-bottom:1px solid transparent;transition:color .16s ease,border-color .16s ease;}
 .w-watch a:hover{color:var(--gold-soft);border-color:rgba(200,162,69,.5);}
 .w-watch a::after{content:"↗";font-size:9px;margin-left:2px;opacity:.6;}
+
+/* ---------- 意见反馈：账号信息 / 未登录 / 限频提示 ---------- */
+.fb-account{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 16px;padding:10px 12px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);font-size:12px;
+}
+.fb-account-k{color:var(--dim);letter-spacing:.06em;font-size:10.5px;}
+.fb-account-v{color:var(--text);}
+.fb-account-mail{margin-left:auto;color:var(--gold-soft);font-size:11.5px;}
+.fb-login{display:flex;justify-content:flex-start;}
+.fb-tip{margin:10px 0 0;font-size:11px;line-height:1.7;color:var(--dim);opacity:.8;}

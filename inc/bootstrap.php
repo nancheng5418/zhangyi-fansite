@@ -74,6 +74,17 @@ try {
     error_log('[zhangyi] 结构自检失败：' . $e->getMessage());
 }
 
+try {
+    $zyFbFlag = dirname(__DIR__) . '/storage/.schema_fb_fp_v1';
+    if (!is_file($zyFbFlag)) {
+        if (zy_ensure_feedback_fingerprint(db())) {
+            @file_put_contents($zyFbFlag, date('Y-m-d H:i:s'));
+        }
+    }
+} catch (Throwable $e) {
+    error_log('[zhangyi] 反馈指纹字段自检失败：' . $e->getMessage());
+}
+
 /** 当前登录用户，未登录返回 null */
 function current_user(): ?array
 {
@@ -166,6 +177,18 @@ function captcha_check(string $scope, ?string $input): bool
 function e($value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+}
+
+/** 邮箱脱敏：nanc@qq.com -> n***@qq.com，仅用于页面展示 */
+function mask_email(string $email): string
+{
+    $email = trim($email);
+    if ($email === '' || strpos($email, '@') === false) {
+        return '未绑定邮箱';
+    }
+    [$name, $domain] = explode('@', $email, 2);
+    $keep = mb_substr($name, 0, 1, 'UTF-8');
+    return $keep . str_repeat('*', max(3, mb_strlen($name, 'UTF-8') - 1)) . '@' . $domain;
 }
 
 /** 头像相对路径校验，防止数据库里被写入任意 URL */

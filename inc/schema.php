@@ -90,6 +90,7 @@ function schema_statements(): array
             content TEXT NOT NULL,
             page VARCHAR(120) NOT NULL DEFAULT '',
             ip VARCHAR(45) NOT NULL DEFAULT '',
+            fingerprint VARCHAR(64) NOT NULL DEFAULT '' COMMENT '设备指纹，用于反馈频率限制',
             status TINYINT NOT NULL DEFAULT 0 COMMENT '0未回复 1已回复 2已关闭',
             reply TEXT NULL,
             replied_at DATETIME NULL,
@@ -97,7 +98,9 @@ function schema_statements(): array
             created_at DATETIME NOT NULL,
             PRIMARY KEY (id),
             KEY idx_status (status),
-            KEY idx_created (created_at)
+            KEY idx_created (created_at),
+            KEY idx_ip_time (ip, created_at),
+            KEY idx_fp_time (fingerprint, created_at)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
 
         "CREATE TABLE IF NOT EXISTS settings (
@@ -240,6 +243,16 @@ function upgrade_schema(PDO $pdo): array
     }
 
     try {
+        $has = $pdo->query("SHOW COLUMNS FROM feedback LIKE 'fingerprint'")->fetchAll();
+        if (!$has) {
+            $pdo->exec("ALTER TABLE feedback ADD COLUMN fingerprint VARCHAR(64) NOT NULL DEFAULT '' COMMENT '设备指纹，用于反馈频率限制' AFTER ip");
+            $messages[] = '已为 feedback 表补充 fingerprint 字段。';
+        }
+    } catch (Throwable $e) {
+        $messages[] = 'feedback.fingerprint 处理失败：' . $e->getMessage();
+    }
+
+    try {
         seed_default_settings($pdo);
     } catch (Throwable $e) {
         $messages[] = '默认设置写入失败：' . $e->getMessage();
@@ -311,6 +324,24 @@ function zy_ensure_user_ban_column(PDO $pdo): bool
         return true;
     } catch (Throwable $e) {
         error_log('[zhangyi] banned_until 字段创建失败：' . $e->getMessage());
+        return false;
+    }
+}
+
+
+/**
+ * 兼容旧库：确保 feedback.fingerprint 存在（同一 IP + 设备指纹 10 分钟限一条反馈）。
+ */
+function zy_ensure_feedback_fingerprint(PDO $pdo): bool
+{
+    try {
+        $has = $pdo->query("SHOW COLUMNS FROM feedback LIKE 'fingerprint'")->fetchAll();
+        if (!$has) {
+            $pdo->exec("ALTER TABLE feedback ADD COLUMN fingerprint VARCHAR(64) NOT NULL DEFAULT '' COMMENT '设备指纹，用于反馈频率限制' AFTER ip");
+        }
+        return true;
+    } catch (Throwable $e) {
+        error_log('[zhangyi] feedback.fingerprint 字段创建失败：' . $e->getMessage());
         return false;
     }
 }
