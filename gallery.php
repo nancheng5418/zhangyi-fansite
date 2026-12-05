@@ -15,7 +15,7 @@ require __DIR__ . '/inc/header.php';
     <h1 class="gal-title">张译图集</h1>
     <p class="gal-intro">
         写真、剧照、红毯与路演现场，共 <strong><?= $total ?></strong> 张，按 <?= count($cats) ?> 个分类整理。
-        点开大图看原尺寸，也可以直接下载单张，或者按分类打包带走。
+        点开看压缩预览（省流量、开得快），要收藏再点下载拿原图，也可以按分类打包带走。
     </p>
     <div class="gal-stats">
         <span><b><?= count($cats) ?></b> 个分类</span>
@@ -37,7 +37,7 @@ require __DIR__ . '/inc/header.php';
         <a class="gal-zip" href="download.php?zip=all">打包下载全部 ↓</a>
     </div>
 
-    <p class="gal-hint">点击图片查看大图，右上角 ↓ 保存单张；分类右侧可整包下载。图片来自公开报道与官方剧照，版权归原权利方，仅供影迷收藏。</p>
+    <p class="gal-hint">点击图片看压缩预览，右上角「下载原图 ↓」拿到的才是未压缩文件；分类右侧可整包下载。图片来自公开报道与官方剧照，版权归原权利方，仅供影迷收藏。</p>
 
     <div class="gal-grid" id="galGrid">
         <?php foreach ($cats as $c): ?>
@@ -55,7 +55,7 @@ require __DIR__ . '/inc/header.php';
                     ?>
                     <div class="gal-card"
                          data-cat="<?= e($c['key']) ?>"
-                         data-src="assets/img/gallery/<?= $file ?>"
+                         data-src="assets/img/gallery/<?= e($p['preview'] ?? $p['thumb']) ?>"
                          data-title="<?= e($p['title']) ?>"
                          data-meta="<?= e($p['meta']) ?>"
                          data-dl="download.php?f=<?= $file ?>&amp;name=<?= $name ?>"
@@ -81,7 +81,7 @@ require __DIR__ . '/inc/header.php';
 
     <div class="gal-note">
         <p>图片来源：公开报道、影片官方剧照与活动新闻图，版权归原权利方所有，本站仅作影迷收藏与非商业展示；如有侵权请联系站长删除。</p>
-        <p>打包文件为分类合集，解压后即原图；单张下载会保留「张译-分类-序号」的中文文件名。</p>
+        <p>打包文件为分类合集，解压后即原图；单张下载会保留「张译-分类-序号」的中文文件名。前端展示用压缩预览（最大 1600px、质量 78），下载到的仍是原图。</p>
     </div>
 </section>
 
