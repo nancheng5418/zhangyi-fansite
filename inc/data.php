@@ -13,6 +13,7 @@ const NAV_ITEMS = [
     'profile'   => ['label' => '演员档案',   'file' => 'profile.php'],
     'works'     => ['label' => '作品年表',   'file' => 'works.php'],
     'honors'    => ['label' => '荣誉',       'file' => 'honors.php'],
+    'gallery'   => ['label' => '图集',       'file' => 'gallery.php'],
     'community' => ['label' => '译家人社区', 'file' => 'community.php'],
 ];
 

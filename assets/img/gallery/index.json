@@ -1,0 +1,296 @@
+{
+ "cats": [
+  {
+   "key": "portrait",
+   "label": "写真",
+   "en": "Portrait",
+   "desc": "官方与杂志写真，安静的那一面。",
+   "zip": "portrait.zip",
+   "items": [
+    {
+     "file": "portrait/p01.jpg",
+     "thumb": "portrait/thumbs/p01.jpg",
+     "title": "黑白质感写真",
+     "meta": "2018 · 黑白肖像",
+     "w": 690,
+     "h": 1005
+    },
+    {
+     "file": "portrait/p02.jpg",
+     "thumb": "portrait/thumbs/p02.jpg",
+     "title": "白衣清爽写真",
+     "meta": "早年写真",
+     "w": 699,
+     "h": 1000
+    },
+    {
+     "file": "portrait/p03.jpg",
+     "thumb": "portrait/thumbs/p03.jpg",
+     "title": "夜色黑西装",
+     "meta": "活动写真",
+     "w": 500,
+     "h": 752
+    },
+    {
+     "file": "portrait/p04.jpg",
+     "thumb": "portrait/thumbs/p04.jpg",
+     "title": "《三大队》黑白侧影",
+     "meta": "2023 · 宣传写真",
+     "w": 990,
+     "h": 1280
+    },
+    {
+     "file": "portrait/p05.jpg",
+     "thumb": "portrait/thumbs/p05.jpg",
+     "title": "丹宁外套近景",
+     "meta": "日常写真",
+     "w": 500,
+     "h": 885
+    },
+    {
+     "file": "portrait/p06.jpg",
+     "thumb": "portrait/thumbs/p06.jpg",
+     "title": "硬汉烟熏",
+     "meta": "2012 · 杂志写真",
+     "w": 560,
+     "h": 840
+    }
+   ]
+  },
+  {
+   "key": "stills",
+   "label": "剧照",
+   "en": "Stills",
+   "desc": "从史今到何立，角色留下的面孔。",
+   "zip": "stills.zip",
+   "items": [
+    {
+     "file": "stills/s01.jpg",
+     "thumb": "stills/thumbs/s01.jpg",
+     "title": "《士兵突击》史今",
+     "meta": "2006 · 钢七连三班班长",
+     "w": 1415,
+     "h": 1600
+    },
+    {
+     "file": "stills/s02.jpg",
+     "thumb": "stills/thumbs/s02.jpg",
+     "title": "《士兵突击》史今 · 敬礼",
+     "meta": "2006 · 剧集",
+     "w": 1280,
+     "h": 800
+    },
+    {
+     "file": "stills/s03.jpg",
+     "thumb": "stills/thumbs/s03.jpg",
+     "title": "《士兵突击》史今 · 回眸",
+     "meta": "2006 · 剧集",
+     "w": 800,
+     "h": 1154
+    },
+    {
+     "file": "stills/s04.jpg",
+     "thumb": "stills/thumbs/s04.jpg",
+     "title": "《我的团长我的团》战火中的孟烦了",
+     "meta": "2009 · 剧集",
+     "w": 1600,
+     "h": 1066
+    },
+    {
+     "file": "stills/s05.jpg",
+     "thumb": "stills/thumbs/s05.jpg",
+     "title": "《我的团长我的团》孟烦了 · 持枪",
+     "meta": "2009 · 剧集",
+     "w": 500,
+     "h": 333
+    },
+    {
+     "file": "stills/s06.jpg",
+     "thumb": "stills/thumbs/s06.jpg",
+     "title": "《悬崖之上》雪中礼帽",
+     "meta": "2021 · 饰 张宪臣",
+     "w": 1280,
+     "h": 811
+    },
+    {
+     "file": "stills/s07.jpg",
+     "thumb": "stills/thumbs/s07.jpg",
+     "title": "《悬崖之上》举枪",
+     "meta": "2021 · 饰 张宪臣",
+     "w": 1000,
+     "h": 667
+    },
+    {
+     "file": "stills/s08.jpg",
+     "thumb": "stills/thumbs/s08.jpg",
+     "title": "《红海行动》杨锐队长",
+     "meta": "2018 · 饰 杨锐",
+     "w": 1380,
+     "h": 862
+    },
+    {
+     "file": "stills/s09.jpg",
+     "thumb": "stills/thumbs/s09.jpg",
+     "title": "《红海行动》巷战",
+     "meta": "2018 · 饰 杨锐",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "file": "stills/s10.jpg",
+     "thumb": "stills/thumbs/s10.jpg",
+     "title": "《狂飙》安欣 · 警帽",
+     "meta": "2023 · 饰 安欣",
+     "w": 1291,
+     "h": 1600
+    },
+    {
+     "file": "stills/s11.jpg",
+     "thumb": "stills/thumbs/s11.jpg",
+     "title": "《狂飙》安欣 · 西装",
+     "meta": "2023 · 饰 安欣",
+     "w": 1079,
+     "h": 1218
+    },
+    {
+     "file": "stills/s12.jpg",
+     "thumb": "stills/thumbs/s12.jpg",
+     "title": "《三大队》程兵 · 办公室",
+     "meta": "2023 · 饰 程兵",
+     "w": 1178,
+     "h": 883
+    },
+    {
+     "file": "stills/s13.jpg",
+     "thumb": "stills/thumbs/s13.jpg",
+     "title": "《万里归途》宗大伟",
+     "meta": "2022 · 饰 宗大伟",
+     "w": 720,
+     "h": 540
+    },
+    {
+     "file": "stills/s14.jpg",
+     "thumb": "stills/thumbs/s14.jpg",
+     "title": "《万里归途》角色海报",
+     "meta": "2022 · 饰 宗大伟",
+     "w": 1192,
+     "h": 1600
+    },
+    {
+     "file": "stills/s15.jpg",
+     "thumb": "stills/thumbs/s15.jpg",
+     "title": "《满江红》何立",
+     "meta": "2023 · 饰 何立",
+     "w": 1270,
+     "h": 793
+    },
+    {
+     "file": "stills/s16.jpg",
+     "thumb": "stills/thumbs/s16.jpg",
+     "title": "《一秒钟》胶片海报",
+     "meta": "2020 · 饰 张九声",
+     "w": 600,
+     "h": 839
+    },
+    {
+     "file": "stills/s17.jpg",
+     "thumb": "stills/thumbs/s17.jpg",
+     "title": "《一秒钟》擦胶片",
+     "meta": "2020 · 饰 张九声",
+     "w": 1152,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "key": "event",
+   "label": "活动 · 红毯",
+   "en": "Red Carpet",
+   "desc": "颁奖礼与电影节红毯现场。",
+   "zip": "event.zip",
+   "items": [
+    {
+     "file": "event/e01.jpg",
+     "thumb": "event/thumbs/e01.jpg",
+     "title": "第23届白玉兰奖红毯",
+     "meta": "2017 · 上海",
+     "w": 640,
+     "h": 962
+    },
+    {
+     "file": "event/e02.jpg",
+     "thumb": "event/thumbs/e02.jpg",
+     "title": "第20届华表奖红毯",
+     "meta": "2025 · 青岛",
+     "w": 640,
+     "h": 453
+    },
+    {
+     "file": "event/e03.jpg",
+     "thumb": "event/thumbs/e03.jpg",
+     "title": "北京国际电影节红毯",
+     "meta": "2026 · 北京",
+     "w": 700,
+     "h": 1050
+    },
+    {
+     "file": "event/e04.jpg",
+     "thumb": "event/thumbs/e04.jpg",
+     "title": "上海国际电影节闭幕红毯",
+     "meta": "2018 · 上海",
+     "w": 853,
+     "h": 1280
+    },
+    {
+     "file": "event/e05.jpg",
+     "thumb": "event/thumbs/e05.jpg",
+     "title": "戛纳电影节红毯",
+     "meta": "2015 · 戛纳",
+     "w": 474,
+     "h": 711
+    }
+   ]
+  },
+  {
+   "key": "bts",
+   "label": "幕后 · 路演",
+   "en": "Behind",
+   "desc": "路演、片场与观众之间的那些瞬间。",
+   "zip": "bts.zip",
+   "items": [
+    {
+     "file": "bts/b01.jpg",
+     "thumb": "bts/thumbs/b01.jpg",
+     "title": "路演 · 为粉丝蹲下",
+     "meta": "《悬崖之上》路演",
+     "w": 519,
+     "h": 868
+    },
+    {
+     "file": "bts/b02.jpg",
+     "thumb": "bts/thumbs/b02.jpg",
+     "title": "路演 · 成都站",
+     "meta": "《三大队》",
+     "w": 550,
+     "h": 413
+    },
+    {
+     "file": "bts/b03.jpg",
+     "thumb": "bts/thumbs/b03.jpg",
+     "title": "路演 · 杭州站",
+     "meta": "《红海行动》",
+     "w": 540,
+     "h": 359
+    },
+    {
+     "file": "bts/b04.jpg",
+     "thumb": "bts/thumbs/b04.jpg",
+     "title": "路演 · 深圳站",
+     "meta": "《三大队》",
+     "w": 768,
+     "h": 1152
+    }
+   ]
+  }
+ ]
+}

@@ -81,6 +81,10 @@ require __DIR__ . '/inc/header.php';
             <div class="entry-top"><span class="entry-idx">03 / 译家人社区</span><span class="entry-arrow">→</span></div>
             <div><h3>和同好聊戏</h3><p>登录后即可发帖、回应、点赞，把看过的戏聊透。</p></div>
         </a>
+        <a class="entry" href="gallery.php">
+            <div class="entry-top"><span class="entry-idx">04 / 张译图集</span><span class="entry-arrow">→</span></div>
+            <div><h3>写真与剧照合集</h3><p>写真、剧照、红毯、路演，分类整理，可直接下载原图。</p></div>
+        </a>
     </div>
 </div>
 

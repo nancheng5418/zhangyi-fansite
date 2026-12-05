@@ -14,6 +14,7 @@
  *   action=works&type=电影|剧集   作品年表
  *   action=honors               荣誉列表
  *   action=quotes&random=1      台词（全部或随机一条）
+ *   action=gallery              图集分类与图片清单
  *   action=poll                 作品投票结果
  *   action=me                   当前登录用户（未登录返回 null）
  *   action=health               健康检查（数据库、PHP 版本、时间）
@@ -828,6 +829,12 @@ try {
                 json_out(ok(['quote' => $q]));
             }
             json_out(ok(['quotes' => QUOTES, 'total' => count(QUOTES)]));
+
+        case 'gallery':
+            require_once __DIR__ . '/inc/gallery.php';
+            $cats  = gallery_data()['cats'];
+            $total = gallery_total();
+            json_out(ok(['categories' => $cats, 'total' => $total]));
 
         case 'health':
             $db->query('SELECT 1');
