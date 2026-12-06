@@ -39,6 +39,12 @@ function schema_statements(): array
             KEY idx_user (user_id)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
 
+        "CREATE TABLE IF NOT EXISTS site_stats (
+            day DATE NOT NULL,
+            hits BIGINT UNSIGNED NOT NULL DEFAULT 0,
+            PRIMARY KEY (day)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+
         "CREATE TABLE IF NOT EXISTS post_likes (
             post_id INT UNSIGNED NOT NULL,
             user_id INT UNSIGNED NOT NULL,
@@ -162,6 +168,12 @@ function seed_default_settings(PDO $pdo): void
         'ai_bot_name'     => 'AI 影迷',
         'ai_daily_limit'  => '30',
         'ai_min_len'      => '6',
+        'ai_post_enabled' => '1',
+        'ai_post_interval'=> '30',
+        'ai_post_min'     => '50',
+        'ai_post_max'     => '75',
+        'ai_post_daily_limit' => '36',
+        'ai_post_bot_name'=> '译家人·放映室',
         'auth_secret'     => bin2hex(random_bytes(32)),
     ];
     $stmt = $pdo->prepare('INSERT IGNORE INTO settings (skey, svalue) VALUES (?, ?)');
@@ -342,6 +354,25 @@ function zy_ensure_feedback_fingerprint(PDO $pdo): bool
         return true;
     } catch (Throwable $e) {
         error_log('[zhangyi] feedback.fingerprint 字段创建失败：' . $e->getMessage());
+        return false;
+    }
+}
+
+
+/**
+ * 兼容旧库：确保 site_stats（按天请求统计）存在。
+ */
+function zy_ensure_site_stats(PDO $pdo): bool
+{
+    try {
+        $pdo->exec("CREATE TABLE IF NOT EXISTS site_stats (
+            day DATE NOT NULL,
+            hits BIGINT UNSIGNED NOT NULL DEFAULT 0,
+            PRIMARY KEY (day)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+        return true;
+    } catch (Throwable $e) {
+        error_log('[zhangyi] site_stats 建表失败：' . $e->getMessage());
         return false;
     }
 }

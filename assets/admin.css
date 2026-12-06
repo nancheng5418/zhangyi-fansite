@@ -420,3 +420,18 @@
 /* AI 互动设置分区 */
 .config-divider{height:1px;background:var(--line);margin:20px 0 16px;}
 .config-subtitle{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:8px;letter-spacing:.02em;}
+
+/* 访问趋势：近 7 天柱状 */
+.hits-chart .block-head{align-items:baseline;}
+.hits-chart .block-head .muted{font-size:12px;color:var(--dim);}
+.hits-bars{display:flex;gap:10px;align-items:flex-end;height:150px;margin:6px 0 10px;padding:0 2px;}
+.hits-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;min-width:0;}
+.hits-val{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;height:14px;line-height:14px;}
+.hits-track{width:100%;max-width:46px;flex:1;display:flex;align-items:flex-end;background:transparent;border-bottom:1px solid rgba(255,255,255,.09);border-radius:0;}
+.hits-fill{width:100%;background:linear-gradient(180deg,rgba(200,162,69,.85),rgba(200,162,69,.35));border-radius:3px 3px 0 0;min-height:2px;transition:height .3s;}
+.hits-day{font-size:11px;color:var(--dim);white-space:nowrap;}
+
+@media (max-width:720px){
+  .hits-bars{gap:6px;height:120px;}
+  .hits-bar .hits-val{font-size:10px;}
+}

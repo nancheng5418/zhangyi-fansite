@@ -61,6 +61,8 @@ require_once __DIR__ . '/moderation.php';
 require_once __DIR__ . '/engage.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/schema.php';
+require_once __DIR__ . '/stats.php';
+require_once __DIR__ . '/ai_post.php';
 
 /* 旧库自动补字段：只用标记文件跑一次，避免每次请求都查表结构 */
 try {
@@ -72,6 +74,18 @@ try {
     }
 } catch (Throwable $e) {
     error_log('[zhangyi] 结构自检失败：' . $e->getMessage());
+}
+
+/* 访问统计表：只建一次 */
+try {
+    $zyStatsFlag = dirname(__DIR__) . '/storage/.schema_stats_v1';
+    if (!is_file($zyStatsFlag)) {
+        if (zy_ensure_site_stats(db())) {
+            @file_put_contents($zyStatsFlag, date('Y-m-d H:i:s'));
+        }
+    }
+} catch (Throwable $e) {
+    error_log('[zhangyi] 统计表自检失败：' . $e->getMessage());
 }
 
 try {
@@ -272,4 +286,15 @@ function ok(array $data = []): array
 function err(string $message, int $status = 400): void
 {
     json_out(['ok' => false, 'error' => $message], $status);
+}
+
+
+/* 前台请求：按天计数；响应结束后再决定 AI 要不要发帖（后台/CLI 不计） */
+if (PHP_SAPI !== 'cli') {
+    $zyReqPath = (string) (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
+    $zyIsAdmin = strpos($zyReqPath, '/admin/') === 0;
+    if (!$zyIsAdmin) {
+        stats_hit();
+        register_shutdown_function('ai_post_shutdown');
+    }
 }

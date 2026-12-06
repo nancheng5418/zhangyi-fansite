@@ -150,7 +150,7 @@ function admin_header(string $active, string $title): void
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 <link rel="stylesheet" href="../assets/style.css?v=20261206b">
 <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
-<link rel="stylesheet" href="../assets/admin.css?v=20261206h">
+<link rel="stylesheet" href="../assets/admin.css?v=20261207a">
 </head>
 <body class="admin-body">
 <header class="admin-top">
